@@ -1,0 +1,325 @@
+{
+  "personal": {
+    "name": "Xavier Pierre",
+    "title": "DevOps Cloud Engineer & Linux engineer",
+    "email": "xavier.pierre57@gmail.com",
+    "phone": "+1 234 567 8900",
+    "location": "San Francisco, CA",
+    "bio": "Transforming infrastructure into code, orchestrating containers at scale, and building resilient cloud-native solutions that power modern applications.",
+    "taglines": [
+      "Azure Cloud Engineer",
+      "DevOps Specialist",
+      "Linux System Expert",
+      "Infrastructure Architect",
+      "Automation Engineer"
+    ],
+    "social": {
+      "linkedin": "https://linkedin.com/in/johndoe",
+      "github": "https://github.com/johndoe",
+      "twitter": "https://twitter.com/johndoe",
+      "email": "xavier.pierre57@gmail.com"
+    }
+  },
+  "statistics": {
+    "yearsExperience": "11+",
+    "projectsCompleted": "10+",
+    "certifications": "8+",
+    "uptimeAchieved": "99.9%"
+  },
+  "experience": [
+    {
+      "id": 1,
+      "title": "Senior DevOps Engineer",
+      "company": "Tech Innovations Inc.",
+      "location": "San Francisco, CA",
+      "duration": "2022 - Present",
+      "description": "Leading cloud infrastructure initiatives, implementing GitOps workflows, and managing multi-cloud deployments serving millions of users globally.",
+      "technologies": [
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "ArgoCD",
+        "Jenkins"
+      ],
+      "achievements": [
+        "Reduced deployment time by 75%",
+        "Implemented zero-downtime deployment strategy",
+        "Saved $200K annually through infrastructure optimization"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Cloud Engineer",
+      "company": "CloudScale Solutions",
+      "location": "Austin, TX",
+      "duration": "2020 - 2022",
+      "description": "Architected and deployed Azure-based solutions, reduced infrastructure costs by 40%, and improved deployment speed by 3x.",
+      "technologies": [
+        "Azure DevOps",
+        "Docker",
+        "Jenkins",
+        "Python",
+        "Ansible"
+      ],
+      "achievements": [
+        "Migrated 50+ applications to cloud",
+        "Automated 90% of deployment processes",
+        "Designed disaster recovery strategy"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Linux System Administrator",
+      "company": "DataCore Systems",
+      "location": "Seattle, WA",
+      "duration": "2018 - 2020",
+      "description": "Managed 200+ Linux servers, implemented automation scripts, and maintained 99.95% uptime for critical infrastructure.",
+      "technologies": [
+        "RHEL",
+        "Ansible",
+        "Bash",
+        "Monitoring",
+        "VMware"
+      ],
+      "achievements": [
+        "Achieved 99.95% uptime SLA",
+        "Reduced manual tasks by 60%",
+        "Implemented comprehensive monitoring"
+      ]
+    }
+  ],
+  "skills": {
+    "cloud": [
+      {
+        "name": "Azure",
+        "level": 95,
+        "category": "Platform"
+      },
+      {
+        "name": "AWS",
+        "level": 85,
+        "category": "Platform"
+      },
+      {
+        "name": "GCP",
+        "level": 75,
+        "category": "Platform"
+      },
+      {
+        "name": "Test",
+        "level": 80,
+        "category": "Test"
+      }
+    ],
+    "devops": [
+      {
+        "name": "Docker",
+        "level": 90,
+        "category": "Containerization"
+      },
+      {
+        "name": "Kubernetes",
+        "level": 88,
+        "category": "Orchestration"
+      },
+      {
+        "name": "Terraform",
+        "level": 92,
+        "category": "IaC"
+      },
+      {
+        "name": "Jenkins",
+        "level": 85,
+        "category": "CI/CD"
+      },
+      {
+        "name": "GitLab CI",
+        "level": 80,
+        "category": "CI/CD"
+      }
+    ],
+    "programming": [
+      {
+        "name": "Python",
+        "level": 88,
+        "category": "Language"
+      },
+      {
+        "name": "Bash",
+        "level": 95,
+        "category": "Scripting"
+      },
+      {
+        "name": "Go",
+        "level": 70,
+        "category": "Language"
+      },
+      {
+        "name": "PowerShell",
+        "level": 75,
+        "category": "Scripting"
+      }
+    ],
+    "tools": [
+      {
+        "name": "Git",
+        "level": 95,
+        "category": "Version Control"
+      },
+      {
+        "name": "Ansible",
+        "level": 85,
+        "category": "Automation"
+      },
+      {
+        "name": "Prometheus",
+        "level": 80,
+        "category": "Monitoring"
+      },
+      {
+        "name": "Grafana",
+        "level": 82,
+        "category": "Monitoring"
+      }
+    ],
+    "soft": [
+      "Problem Solving",
+      "Team Leadership",
+      "Strategic Planning",
+      "Project Management",
+      "Communication",
+      "Continuous Learning",
+      "Mentoring",
+      "Agile Methodologies"
+    ],
+    "Test": [
+      {
+        "name": "Test",
+        "level": 60,
+        "category": "test"
+      }
+    ]
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Computer Science",
+      "school": "University of Technology",
+      "year": "2014 - 2018",
+      "description": "Specialized in Systems Architecture and Network Administration. Graduated with honors (GPA: 3.8/4.0)."
+    },
+    {
+      "degree": "Cloud Architecture Specialization",
+      "school": "Cloud Academy",
+      "year": "2020",
+      "description": "Advanced training in multi-cloud strategies, microservices, and container orchestration."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Azure Solutions Architect Expert",
+      "issuer": "Microsoft",
+      "date": "2023",
+      "validUntil": "2026",
+      "credentialId": "AZ-305"
+    },
+    {
+      "name": "Certified Kubernetes Administrator",
+      "issuer": "CNCF",
+      "date": "2023",
+      "validUntil": "2025",
+      "credentialId": "CKA-2300-0012"
+    },
+    {
+      "name": "AWS Solutions Architect",
+      "issuer": "Amazon",
+      "date": "2022",
+      "validUntil": "2025",
+      "credentialId": "AWS-SAA-C03"
+    },
+    {
+      "name": "Red Hat Certified Engineer",
+      "issuer": "Red Hat",
+      "date": "2023",
+      "validUntil": "2026",
+      "credentialId": "RHCE-230-456"
+    },
+    {
+      "name": "HashiCorp Terraform Associate",
+      "issuer": "HashiCorp",
+      "date": "2022",
+      "validUntil": "2025",
+      "credentialId": "TA-002"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Multi-Region Cloud Platform",
+      "category": "cloud",
+      "description": "Architected a multi-region Azure platform handling 10M+ daily requests with auto-scaling and disaster recovery.",
+      "image": "/images/project1.jpg",
+      "technologies": [
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Python"
+      ],
+      "features": [
+        "Multi-region deployment",
+        "Auto-scaling based on traffic",
+        "99.99% uptime SLA",
+        "Disaster recovery < 1 hour"
+      ],
+      "links": {
+        "github": "https://github.com/johndoe/cloud-platform",
+        "demo": "https://demo.example.com"
+      }
+    },
+    {
+      "id": 2,
+      "title": "CI/CD Pipeline Revolution",
+      "category": "devops",
+      "description": "Implemented GitOps-based CI/CD reducing deployment time from hours to minutes with zero-downtime releases.",
+      "image": "/images/project2.jpg",
+      "technologies": [
+        "Jenkins",
+        "Docker",
+        "GitOps",
+        "ArgoCD"
+      ],
+      "features": [
+        "Automated testing pipeline",
+        "Blue-green deployments",
+        "Rollback capability",
+        "Security scanning"
+      ],
+      "links": {
+        "github": "https://github.com/johndoe/cicd-pipeline",
+        "demo": "https://demo.example.com"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Infrastructure Automation Suite",
+      "category": "automation",
+      "description": "Built comprehensive automation tools saving 200+ hours monthly on repetitive infrastructure tasks.",
+      "image": "/images/project3.jpg",
+      "technologies": [
+        "Python",
+        "Ansible",
+        "Terraform",
+        "APIs"
+      ],
+      "features": [
+        "One-click infrastructure provisioning",
+        "Automated backup and recovery",
+        "Configuration management",
+        "Compliance checking"
+      ],
+      "links": {
+        "github": "https://github.com/johndoe/automation-suite",
+        "demo": "https://demo.example.com"
+      }
+    }
+  ]
+}
