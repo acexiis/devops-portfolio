@@ -141,7 +141,6 @@ class JsonStorage {
                 social: {
                     linkedin: "https://linkedin.com/in/johndoe",
                     github: "https://github.com/johndoe",
-                    twitter: "https://twitter.com/johndoe",
                     email: "john.doe@email.com"
                 }
             },

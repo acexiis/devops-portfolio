@@ -13,9 +13,8 @@
       "Automation Engineer"
     ],
     "social": {
-      "linkedin": "https://linkedin.com/in/johndoe",
-      "github": "https://github.com/johndoe",
-      "twitter": "https://twitter.com/johndoe",
+      "linkedin": "https://www.linkedin.com/in/xavier-pierre-58754baa",
+      "github": "https://github.com/acexiis",
       "email": "xavier.pierre57@gmail.com"
     }
   },
@@ -28,17 +27,19 @@
   "experience": [
     {
       "id": 1,
-      "title": "Senior DevOps Engineer",
-      "company": "Tech Innovations Inc.",
-      "location": "San Francisco, CA",
-      "duration": "2022 - Present",
-      "description": "Leading cloud infrastructure initiatives, implementing GitOps workflows, and managing multi-cloud deployments serving millions of users globally.",
+      "title": "DevOps Engineer",
+      "company": "Northeastern University",
+      "location": "Oakland campus",
+      "duration": "2023 - Present",
+      "description": "Spearheaded cloud infrastructure projects, streamlined DevOps workflows, improved deployment speed and reliability, and successfully managed multi-cloud operations.",
       "technologies": [
         "Azure",
-        "Kubernetes",
         "Terraform",
-        "ArgoCD",
-        "Jenkins"
+        "Ansible",
+        "Python",
+        "Git",
+        "VMware",
+        "RHEL"
       ],
       "achievements": [
         "Reduced deployment time by 75%",
@@ -48,17 +49,20 @@
     },
     {
       "id": 2,
-      "title": "Cloud Engineer",
-      "company": "CloudScale Solutions",
-      "location": "Austin, TX",
-      "duration": "2020 - 2022",
-      "description": "Architected and deployed Azure-based solutions, reduced infrastructure costs by 40%, and improved deployment speed by 3x.",
+      "title": "Linux Administrator",
+      "company": "University of Strasbourg",
+      "location": "Strasbourg, france",
+      "duration": "2017 - 2023",
+      "description": "Oversaw enterprise email infrastructure, optimizing system performance and introducing new DevOps processes while managing collaborative platforms. Administered 200+ Linux servers, developed automation scripts, and ensured 99.95% uptime for mission-critical services.\n",
       "technologies": [
-        "Azure DevOps",
         "Docker",
-        "Jenkins",
         "Python",
-        "Ansible"
+        "Ansible",
+        "Terraform",
+        "Git/Gitlab",
+        "Bash",
+        "VMware",
+        "RHEL"
       ],
       "achievements": [
         "Migrated 50+ applications to cloud",
@@ -68,17 +72,22 @@
     },
     {
       "id": 3,
-      "title": "Linux System Administrator",
-      "company": "DataCore Systems",
-      "location": "Seattle, WA",
-      "duration": "2018 - 2020",
-      "description": "Managed 200+ Linux servers, implemented automation scripts, and maintained 99.95% uptime for critical infrastructure.",
+      "title": "System Administrator & network administrator",
+      "company": "City of Saint-Avold",
+      "location": "Saint-Avold, France",
+      "duration": "2012 - 2017",
+      "description": "Administered and optimized core network and infrastructure, deployed enterprise solutions, and designed Linux environments to enhance performance, security, and scalability.",
       "technologies": [
         "RHEL",
         "Ansible",
         "Bash",
         "Monitoring",
-        "VMware"
+        "VMware",
+        "Hyper-V",
+        "Active Directory",
+        "Exchange",
+        "CISCO",
+        "Stormshield."
       ],
       "achievements": [
         "Achieved 99.95% uptime SLA",

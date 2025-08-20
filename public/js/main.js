@@ -320,7 +320,6 @@ function renderContact() {
             ${personal.social.email ? `<a href="mailto:${personal.social.email}" class="social-link"><span>📧</span></a>` : ''}
             ${personal.social.linkedin ? `<a href="${personal.social.linkedin}" class="social-link" target="_blank"><span>💼</span></a>` : ''}
             ${personal.social.github ? `<a href="${personal.social.github}" class="social-link" target="_blank"><span>🐙</span></a>` : ''}
-            ${personal.social.twitter ? `<a href="${personal.social.twitter}" class="social-link" target="_blank"><span>🐦</span></a>` : ''}
         `;
     }
 }
