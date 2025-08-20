@@ -167,12 +167,13 @@ function renderSkills() {
     
     const hardSkillsGrid = document.querySelector('#hard-skills .hard-skills-grid');
     if (hardSkillsGrid && skills) {
-        const allHardSkills = [
-            ...(skills.cloud || []),
-            ...(skills.devops || []),
-            ...(skills.programming || []),
-            ...(skills.tools || [])
-        ];
+        // Get ALL skill categories (excluding 'soft')
+        const allHardSkills = [];
+        Object.keys(skills).forEach(category => {
+            if (category !== 'soft' && Array.isArray(skills[category])) {
+                allHardSkills.push(...skills[category]);
+            }
+        });
         
         hardSkillsGrid.innerHTML = allHardSkills.map(skill => `
             <div class="skill-card">
@@ -200,23 +201,35 @@ function renderSkills() {
         `).join('');
     }
     
-    // Render tools section if it exists
+    // Render tools section with ALL non-soft skills
     const toolsGrid = document.querySelector('#tools-skills .hard-skills-grid');
-    if (toolsGrid && skills.tools) {
-        toolsGrid.innerHTML = skills.tools.map(skill => `
-            <div class="skill-card">
-                <div class="skill-icon">${getSkillIcon(skill.category)}</div>
-                <div class="skill-name">${skill.name}</div>
-                <div class="skill-level">
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: ${skill.level}%"></div>
-                    </div>
-                </div>
-                <p style="color: var(--text-secondary); margin-top: 15px; font-size: 0.9rem;">
-                    ${skill.category}
-                </p>
-            </div>
-        `).join('');
+    if (toolsGrid && skills) {
+        // For the tools tab, we can either show just 'tools' category or all categories
+        // Let's show all categories grouped
+        let toolsHTML = '';
+        
+        Object.keys(skills).forEach(category => {
+            if (category !== 'soft' && skills[category] && skills[category].length > 0) {
+                skills[category].forEach(skill => {
+                    toolsHTML += `
+                        <div class="skill-card">
+                            <div class="skill-icon">${getSkillIcon(skill.category)}</div>
+                            <div class="skill-name">${skill.name}</div>
+                            <div class="skill-level">
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: ${skill.level}%"></div>
+                                </div>
+                            </div>
+                            <p style="color: var(--text-secondary); margin-top: 15px; font-size: 0.9rem;">
+                                ${skill.category} <span style="color: var(--accent-cyan); font-size: 0.8rem;">(${category})</span>
+                            </p>
+                        </div>
+                    `;
+                });
+            }
+        });
+        
+        toolsGrid.innerHTML = toolsHTML;
     }
 }
 
@@ -320,6 +333,7 @@ function renderContact() {
             ${personal.social.email ? `<a href="mailto:${personal.social.email}" class="social-link"><span>📧</span></a>` : ''}
             ${personal.social.linkedin ? `<a href="${personal.social.linkedin}" class="social-link" target="_blank"><span>💼</span></a>` : ''}
             ${personal.social.github ? `<a href="${personal.social.github}" class="social-link" target="_blank"><span>🐙</span></a>` : ''}
+            ${personal.social.twitter ? `<a href="${personal.social.twitter}" class="social-link" target="_blank"><span>🐦</span></a>` : ''}
         `;
     }
 }
@@ -646,9 +660,17 @@ function getSkillIcon(category) {
         'Scripting': '📜',
         'Version Control': '🔧',
         'Automation': '🤖',
-        'Monitoring': '📊'
+        'Monitoring': '📊',
+        'Database': '🗄️',
+        'Networking': '🌐',
+        'Security': '🔒',
+        'Framework': '🏗️',
+        'Tool': '🔧',
+        'Service': '⚡',
+        'Cloud': '☁️',
+        'DevOps': '♾️'
     };
-    return icons[category] || '🔧';
+    return icons[category] || '⚡';
 }
 
 function getSoftSkillIcon(skill) {

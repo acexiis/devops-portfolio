@@ -262,9 +262,10 @@
             <!-- Skills Section -->
             <div id="admin-skills" class="admin-section">
                 <h3>Skills Management</h3>
-                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
                     <button onclick="addSkill()" class="add-btn">+ Add Hard Skill</button>
                     <button onclick="addSoftSkill()" class="add-btn">+ Add Soft Skill</button>
+                    <button onclick="addCategory()" class="add-btn" style="background: var(--gradient-1);">+ Add Category</button>
                 </div>
                 <div id="skills-list">
                     <!-- Dynamic skills will be loaded here -->

@@ -31,7 +31,7 @@
       "company": "Northeastern University",
       "location": "Oakland campus",
       "duration": "2023 - Present",
-      "description": "Leading cloud infrastructure initiatives, implementing DevOps workflows, increasing deployment efficiency and managing multi-cloud deployments.",
+      "description": "Spearheaded cloud infrastructure projects, streamlined DevOps workflows, improved deployment speed and reliability, and successfully managed multi-cloud operations.",
       "technologies": [
         "Azure",
         "Terraform",
@@ -53,7 +53,7 @@
       "company": "University of Strasbourg",
       "location": "Strasbourg, france",
       "duration": "2017 - 2023",
-      "description": "Responsible for managing the email infrastructure. Optimizing and improving the email system. Implementing new DevOps process, Managing all the collaborative solutions.\nManaged 200+ Linux servers, implemented automation scripts, and maintained 99.95% uptime for critical infrastructure.",
+      "description": "Oversaw enterprise email infrastructure, optimizing system performance and introducing new DevOps processes while managing collaborative platforms. Administered 200+ Linux servers, developed automation scripts, and ensured 99.95% uptime for mission-critical services.\n",
       "technologies": [
         "Docker",
         "Python",
@@ -76,7 +76,7 @@
       "company": "City of Saint-Avold",
       "location": "Saint-Avold, France",
       "duration": "2012 - 2017",
-      "description": "Managed the whole network and infrastructure core. Deployed new solutions and implement new Linux infrastructure.",
+      "description": "Administered and optimized core network and infrastructure, deployed enterprise solutions, and designed Linux environments to enhance performance, security, and scalability.",
       "technologies": [
         "RHEL",
         "Ansible",
@@ -105,40 +105,35 @@
       },
       {
         "name": "AWS",
-        "level": 85,
-        "category": "Platform"
-      },
-      {
-        "name": "GCP",
-        "level": 75,
-        "category": "Platform"
-      },
-      {
-        "name": "Test",
         "level": 80,
-        "category": "Test"
+        "category": "Platform"
+      },
+      {
+        "name": "Openstack",
+        "level": 70,
+        "category": "Platform"
       }
     ],
     "devops": [
       {
         "name": "Docker",
-        "level": 90,
+        "level": 98,
         "category": "Containerization"
       },
       {
-        "name": "Kubernetes",
-        "level": 88,
+        "name": "Swarm",
+        "level": 85,
         "category": "Orchestration"
       },
       {
         "name": "Terraform",
-        "level": 92,
+        "level": 85,
         "category": "IaC"
       },
       {
-        "name": "Jenkins",
-        "level": 85,
-        "category": "CI/CD"
+        "name": "Ansible",
+        "level": 90,
+        "category": "Automation"
       },
       {
         "name": "GitLab CI",
@@ -158,13 +153,8 @@
         "category": "Scripting"
       },
       {
-        "name": "Go",
-        "level": 70,
-        "category": "Language"
-      },
-      {
-        "name": "PowerShell",
-        "level": 75,
+        "name": "JS",
+        "level": 60,
         "category": "Scripting"
       }
     ],
@@ -175,18 +165,13 @@
         "category": "Version Control"
       },
       {
-        "name": "Ansible",
-        "level": 85,
-        "category": "Automation"
-      },
-      {
         "name": "Prometheus",
         "level": 80,
         "category": "Monitoring"
       },
       {
         "name": "Grafana",
-        "level": 82,
+        "level": 85,
         "category": "Monitoring"
       }
     ],
@@ -200,11 +185,11 @@
       "Mentoring",
       "Agile Methodologies"
     ],
-    "Test": [
+    "ai": [
       {
-        "name": "Test",
-        "level": 60,
-        "category": "test"
+        "name": "Prompt Engineering",
+        "level": 90,
+        "category": "LLMs"
       }
     ]
   },

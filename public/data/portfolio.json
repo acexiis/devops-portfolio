@@ -105,40 +105,35 @@
       },
       {
         "name": "AWS",
-        "level": 85,
-        "category": "Platform"
-      },
-      {
-        "name": "GCP",
-        "level": 75,
-        "category": "Platform"
-      },
-      {
-        "name": "Test",
         "level": 80,
-        "category": "Test"
+        "category": "Platform"
+      },
+      {
+        "name": "Openstack",
+        "level": 70,
+        "category": "Platform"
       }
     ],
     "devops": [
       {
         "name": "Docker",
-        "level": 90,
+        "level": 98,
         "category": "Containerization"
       },
       {
-        "name": "Kubernetes",
-        "level": 88,
+        "name": "Swarm",
+        "level": 85,
         "category": "Orchestration"
       },
       {
         "name": "Terraform",
-        "level": 92,
+        "level": 85,
         "category": "IaC"
       },
       {
-        "name": "Jenkins",
-        "level": 85,
-        "category": "CI/CD"
+        "name": "Ansible",
+        "level": 90,
+        "category": "Automation"
       },
       {
         "name": "GitLab CI",
@@ -158,13 +153,8 @@
         "category": "Scripting"
       },
       {
-        "name": "Go",
-        "level": 70,
-        "category": "Language"
-      },
-      {
-        "name": "PowerShell",
-        "level": 75,
+        "name": "JS",
+        "level": 60,
         "category": "Scripting"
       }
     ],
@@ -175,18 +165,13 @@
         "category": "Version Control"
       },
       {
-        "name": "Ansible",
-        "level": 85,
-        "category": "Automation"
-      },
-      {
         "name": "Prometheus",
         "level": 80,
         "category": "Monitoring"
       },
       {
         "name": "Grafana",
-        "level": 82,
+        "level": 85,
         "category": "Monitoring"
       }
     ],
@@ -200,26 +185,20 @@
       "Mentoring",
       "Agile Methodologies"
     ],
-    "Test": [
+    "ai": [
       {
-        "name": "Test",
-        "level": 60,
-        "category": "test"
+        "name": "Prompt Engineering",
+        "level": 90,
+        "category": "LLMs"
       }
     ]
   },
   "education": [
     {
       "degree": "Bachelor of Computer Science",
-      "school": "University of Technology",
-      "year": "2014 - 2018",
-      "description": "Specialized in Systems Architecture and Network Administration. Graduated with honors (GPA: 3.8/4.0)."
-    },
-    {
-      "degree": "Cloud Architecture Specialization",
-      "school": "Cloud Academy",
-      "year": "2020",
-      "description": "Advanced training in multi-cloud strategies, microservices, and container orchestration."
+      "school": "University of Strasbourg",
+      "year": "2016 - 2017",
+      "description": "Specialized in Systems administration and infrastructure. Graduated with honors."
     }
   ],
   "certifications": [

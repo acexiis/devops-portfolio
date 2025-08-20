@@ -238,26 +238,39 @@
         container.innerHTML = '<h4>Current Skills</h4>';
         
         if (!portfolioData.skills) {
+            portfolioData.skills = {};
             container.innerHTML += '<p style="color: #666;">No skills added yet</p>';
             return;
         }
         
-        // Display all skill categories
-        ['cloud', 'devops', 'programming', 'tools', 'soft'].forEach(category => {
+        // Display all skill categories (except soft skills)
+        const categories = Object.keys(portfolioData.skills).filter(cat => cat !== 'soft');
+        
+        categories.forEach(category => {
+            // Show category even if empty to allow management
+            container.innerHTML += `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                    <h5 style="color: var(--accent-cyan); margin: 0;">${category.charAt(0).toUpperCase() + category.slice(1)} Skills</h5>
+                    <button onclick="deleteCategory('${category}')" style="padding: 5px 10px; background: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 12px;">Delete Category</button>
+                </div>
+            `;
+            
             if (portfolioData.skills[category] && portfolioData.skills[category].length > 0) {
-                container.innerHTML += `<h5 style="color: var(--accent-cyan); margin-top: 20px;">${category.charAt(0).toUpperCase() + category.slice(1)} Skills</h5>`;
-                
-                if (category === 'soft') {
-                    portfolioData.skills[category].forEach((skill, index) => {
-                        container.innerHTML += createSoftSkillItem(skill, index);
-                    });
-                } else {
-                    portfolioData.skills[category].forEach((skill, index) => {
-                        container.innerHTML += createSkillEditForm(skill, category, index);
-                    });
-                }
+                portfolioData.skills[category].forEach((skill, index) => {
+                    container.innerHTML += createSkillEditForm(skill, category, index);
+                });
+            } else {
+                container.innerHTML += `<p style="color: #666; font-size: 14px; margin-left: 20px;">No skills in this category yet</p>`;
             }
         });
+        
+        // Handle soft skills separately
+        if (portfolioData.skills.soft && portfolioData.skills.soft.length > 0) {
+            container.innerHTML += `<h5 style="color: var(--accent-cyan); margin-top: 20px;">Soft Skills</h5>`;
+            portfolioData.skills.soft.forEach((skill, index) => {
+                container.innerHTML += createSoftSkillItem(skill, index);
+            });
+        }
     }
     
     function populateEducation() {
@@ -633,18 +646,218 @@
     };
     
     window.addSkill = function() {
+        console.log('Opening Add Skill modal...');
+        console.log('Current portfolioData.skills:', portfolioData.skills);
+        
+        // Ensure skills object exists
+        if (!portfolioData.skills) {
+            portfolioData.skills = {};
+        }
+        
+        // Get ALL existing categories (excluding 'soft')
+        let categories = Object.keys(portfolioData.skills).filter(cat => cat !== 'soft');
+        console.log('Available categories:', categories);
+        
+        // If no categories exist, create defaults
+        if (categories.length === 0) {
+            console.log('No categories found, creating defaults...');
+            portfolioData.skills.cloud = portfolioData.skills.cloud || [];
+            portfolioData.skills.devops = portfolioData.skills.devops || [];
+            portfolioData.skills.programming = portfolioData.skills.programming || [];
+            portfolioData.skills.tools = portfolioData.skills.tools || [];
+            categories = Object.keys(portfolioData.skills).filter(cat => cat !== 'soft');
+        }
+        
+        console.log('Final categories for dropdown:', categories);
+        
+        // Create a modal for adding skill
+        const modal = document.createElement('div');
+        modal.id = 'skill-modal';
+        modal.style.cssText = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            z-index: 200000;
+            min-width: 450px;
+            max-width: 90%;
+            border: 1px solid rgba(255,255,255,0.1);
+        `;
+        
+        // Build category options
+        let categoryOptions = '';
+        categories.forEach(cat => {
+            categoryOptions += `<option value="${cat}" style="color: white; background: #2a2a2a;">${cat.charAt(0).toUpperCase() + cat.slice(1)}</option>`;
+        });
+        categoryOptions += '<option value="__new__" style="color: #10b981; background: #2a2a2a;">➕ Create New Category</option>';
+        
+        modal.innerHTML = `
+            <h3 style="color: var(--accent-cyan); margin-bottom: 20px; font-size: 1.5rem;">Add New Skill</h3>
+            
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label style="color: #94a3b8; display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Select Category</label>
+                <select id="modal-skill-category" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; font-size: 16px; cursor: pointer;">
+                    ${categoryOptions}
+                </select>
+            </div>
+            
+            <div class="form-group" id="new-category-group" style="display: none; margin-bottom: 15px;">
+                <label style="color: #94a3b8; display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">New Category Name</label>
+                <input type="text" id="modal-new-category" placeholder="e.g., database, networking" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; font-size: 16px;">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label style="color: #94a3b8; display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Skill Name</label>
+                <input type="text" id="modal-skill-name" placeholder="e.g., Docker, Kubernetes" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; font-size: 16px;">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label style="color: #94a3b8; display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Proficiency Level (0-100)</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="range" id="modal-skill-level-range" min="0" max="100" value="80" style="flex: 1;">
+                    <input type="number" id="modal-skill-level" min="0" max="100" value="80" style="width: 70px; padding: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; text-align: center;">
+                    <span style="color: #94a3b8;">%</span>
+                </div>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label style="color: #94a3b8; display: block; margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Skill Type/Label</label>
+                <input type="text" id="modal-skill-type" placeholder="e.g., Platform, Tool, Language, Framework" value="Tool" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; font-size: 16px;">
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button onclick="confirmAddSkill()" style="flex: 1; padding: 14px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border: none; border-radius: 8px; color: white; cursor: pointer; font-weight: 600; font-size: 16px; transition: all 0.3s;">✓ Add Skill</button>
+                <button onclick="closeSkillModal()" style="flex: 1; padding: 14px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; cursor: pointer; font-size: 16px; transition: all 0.3s;">Cancel</button>
+            </div>
+        `;
+        
+        // Add backdrop
+        const backdrop = document.createElement('div');
+        backdrop.id = 'modal-backdrop';
+        backdrop.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 199999;
+        `;
+        backdrop.onclick = closeSkillModal;
+        
+        document.body.appendChild(backdrop);
+        document.body.appendChild(modal);
+        
+        // Store modal reference
+        window.currentSkillModal = modal;
+        window.currentBackdrop = backdrop;
+        
+        // Setup event listeners AFTER modal is in DOM
+        setTimeout(() => {
+            // Handle category change
+            const categorySelect = document.getElementById('modal-skill-category');
+            if (categorySelect) {
+                categorySelect.addEventListener('change', (e) => {
+                    console.log('Category changed to:', e.target.value);
+                    const newCategoryGroup = document.getElementById('new-category-group');
+                    if (e.target.value === '__new__') {
+                        newCategoryGroup.style.display = 'block';
+                        document.getElementById('modal-new-category').focus();
+                    } else {
+                        newCategoryGroup.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Sync range and number input
+            const rangeInput = document.getElementById('modal-skill-level-range');
+            const numberInput = document.getElementById('modal-skill-level');
+            if (rangeInput && numberInput) {
+                rangeInput.addEventListener('input', (e) => {
+                    numberInput.value = e.target.value;
+                });
+                numberInput.addEventListener('input', (e) => {
+                    rangeInput.value = e.target.value;
+                });
+            }
+            
+            // Focus on first input
+            document.getElementById('modal-skill-name').focus();
+        }, 100);
+    };
+    
+    window.confirmAddSkill = function() {
+        console.log('Confirming skill addition...');
+        
+        const categorySelect = document.getElementById('modal-skill-category');
+        if (!categorySelect) {
+            console.error('Category select not found!');
+            return;
+        }
+        
+        let category = categorySelect.value;
+        console.log('Selected category:', category);
+        
+        // Handle new category creation
+        if (category === '__new__') {
+            const newCategoryInput = document.getElementById('modal-new-category');
+            category = newCategoryInput ? newCategoryInput.value.toLowerCase().trim() : '';
+            
+            if (!category) {
+                alert('Please enter a category name');
+                return;
+            }
+            
+            console.log('Creating new category:', category);
+            
+            // Create new category if it doesn't exist
+            if (!portfolioData.skills) portfolioData.skills = {};
+            if (!portfolioData.skills[category]) {
+                portfolioData.skills[category] = [];
+            }
+        }
+        
+        // Get skill details
+        const skillName = document.getElementById('modal-skill-name')?.value || 'New Skill';
+        const skillLevel = parseInt(document.getElementById('modal-skill-level')?.value) || 80;
+        const skillType = document.getElementById('modal-skill-type')?.value || 'Tool';
+        
         const newSkill = {
-            name: 'New Skill',
-            level: 80,
-            category: 'Tool'
+            name: skillName,
+            level: skillLevel,
+            category: skillType
         };
         
-        if (!portfolioData.skills) portfolioData.skills = {};
-        if (!portfolioData.skills.devops) portfolioData.skills.devops = [];
+        console.log('Adding skill:', newSkill, 'to category:', category);
         
-        portfolioData.skills.devops.push(newSkill);
+        // Ensure the category exists and add the skill
+        if (!portfolioData.skills) portfolioData.skills = {};
+        if (!portfolioData.skills[category]) portfolioData.skills[category] = [];
+        
+        portfolioData.skills[category].push(newSkill);
+        
+        console.log('Updated skills:', portfolioData.skills);
+        
+        // Close modal and refresh display
+        closeSkillModal();
         populateSkills();
-        console.log('✅ Skill added');
+        showUpdateSuccess(`${newSkill.name} added to ${category} skills!`);
+    };
+    
+    window.closeSkillModal = function() {
+        if (window.currentSkillModal) {
+            window.currentSkillModal.remove();
+            window.currentSkillModal = null;
+        }
+        if (window.currentBackdrop) {
+            window.currentBackdrop.remove();
+            window.currentBackdrop = null;
+        }
     };
     
     window.addSoftSkill = function() {
@@ -656,6 +869,35 @@
         portfolioData.skills.soft.push(skill);
         populateSkills();
         console.log('✅ Soft skill added');
+    };
+    
+    window.addCategory = function() {
+        const categoryName = prompt('Enter new category name (e.g., database, networking):');
+        if (categoryName) {
+            const category = categoryName.toLowerCase().trim();
+            
+            // Ensure skills object exists
+            if (!portfolioData.skills) {
+                portfolioData.skills = {};
+            }
+            
+            if (!portfolioData.skills[category]) {
+                portfolioData.skills[category] = [];
+                populateSkills();
+                showUpdateSuccess(`Category "${category}" added! Don't forget to click "Save All Changes" to persist.`);
+                console.log('✅ Category added:', category, 'Current skills:', portfolioData.skills);
+            } else {
+                alert('Category already exists!');
+            }
+        }
+    };
+    
+    window.deleteCategory = function(category) {
+        if (confirm(`Delete entire "${category}" category and all its skills?`)) {
+            delete portfolioData.skills[category];
+            populateSkills();
+            showUpdateSuccess(`Category "${category}" deleted!`);
+        }
     };
     
     window.addEducation = function() {
