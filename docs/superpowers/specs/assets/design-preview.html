@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aperçu — Nouveau design portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a14;
+  --glass:rgba(255,255,255,.045);
+  --glass-border:rgba(255,255,255,.12);
+  --txt:#f1f5f9;
+  --txt-2:#94a3b8;
+  --cyan:#22d3ee;
+  --violet:#a78bfa;
+  --grad:linear-gradient(90deg,#22d3ee,#a78bfa);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
+.orb1{width:480px;height:480px;background:rgba(34,211,238,.13);top:-120px;left:-100px;animation:drift 18s ease-in-out infinite alternate}
+.orb2{width:420px;height:420px;background:rgba(167,139,250,.13);top:30%;right:-140px;animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+canvas#pts{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+.banner{position:fixed;top:0;left:0;right:0;background:#1d4ed8;color:#fff;font-size:12px;text-align:center;padding:6px;z-index:99;font-weight:600}
+
+nav{position:fixed;top:28px;left:50%;transform:translateX(-50%);width:min(1060px,94%);z-index:50;
+  background:rgba(15,15,28,.65);backdrop-filter:blur(18px);border:1px solid var(--glass-border);
+  border-radius:16px;padding:12px 22px;display:flex;align-items:center;gap:24px}
+nav .logo{font-family:'Space Grotesk';font-weight:700;font-size:17px}
+nav .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:20px;list-style:none;margin-left:auto;font-size:13.5px;color:var(--txt-2)}
+nav ul li.on{color:#fff;position:relative}
+nav ul li.on::after{content:'';position:absolute;bottom:-6px;left:0;right:0;height:2px;background:var(--grad);border-radius:2px}
+.lang{display:flex;border:1px solid var(--glass-border);border-radius:99px;overflow:hidden;font-size:11.5px;font-weight:600}
+.lang span{padding:4px 10px;color:var(--txt-2)}
+.lang span.on{background:var(--grad);color:#0a0a14}
+
+.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;padding:120px 5% 40px}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;max-width:1100px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);color:#4ade80;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:99px;margin-bottom:22px}
+.avail i{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-family:'Space Grotesk';font-size:clamp(40px,5.6vw,62px);line-height:1.06;font-weight:700;letter-spacing:-.02em}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.term{margin:26px 0 18px;background:rgba(13,17,23,.85);border:1px solid var(--glass-border);border-radius:12px;overflow:hidden;max-width:480px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.term-bar{background:rgba(255,255,255,.05);padding:8px 14px;display:flex;gap:6px;align-items:center;border-bottom:1px solid rgba(255,255,255,.07)}
+.term-bar i{width:10px;height:10px;border-radius:50%}
+.term-bar i:nth-child(1){background:#ff5f56}.term-bar i:nth-child(2){background:#ffbd2e}.term-bar i:nth-child(3){background:#27c93f}
+.term-bar small{color:#64748b;font-family:'JetBrains Mono';font-size:10.5px;margin-left:8px}
+.term-body{padding:14px 16px;font-family:'JetBrains Mono';font-size:14px}
+.term-body .p{color:#4ade80}.term-body .c{color:#67e8f9}
+.cursor-blk{display:inline-block;width:8px;height:16px;background:#67e8f9;vertical-align:text-bottom;animation:blink 1s step-end infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.bio{color:var(--txt-2);font-size:16px;max-width:470px;margin-bottom:28px}
+.cta{display:flex;gap:14px;align-items:center}
+.btn-p{background:var(--grad);color:#0a0a14;font-weight:700;font-size:14.5px;padding:13px 28px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(34,211,238,.35);transition:.25s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(34,211,238,.5)}
+.btn-s{background:transparent;border:1px solid var(--glass-border);color:var(--txt);font-weight:600;font-size:14.5px;padding:12px 24px;border-radius:12px;cursor:pointer;transition:.25s}
+.btn-s:hover{border-color:var(--cyan);color:var(--cyan)}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glass-border);border-radius:18px;padding:24px 22px;transition:.3s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:.3s}
+.stat:hover::before{opacity:1}
+.stat b{font-family:'Space Grotesk';font-size:30px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.stat small{color:var(--txt-2);font-size:12.5px;font-weight:500}
+
+.sect{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:70px 5%}
+.kicker{font-family:'JetBrains Mono';color:var(--cyan);font-size:12.5px;letter-spacing:2px;text-transform:uppercase}
+h2{font-family:'Space Grotesk';font-size:34px;font-weight:700;margin:8px 0 34px}
+.tl{position:relative;padding-left:34px;max-width:640px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#22d3ee,#a78bfa)}
+.tl-item{position:relative;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glass-border);border-radius:16px;padding:22px 24px;transition:.3s}
+.tl-item:hover{transform:translateX(6px);border-color:rgba(167,139,250,.5)}
+.tl-item::before{content:'';position:absolute;left:-32px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 12px rgba(34,211,238,.8)}
+.tl-item .when{font-family:'JetBrains Mono';font-size:11.5px;color:var(--cyan)}
+.tl-item h3{font-family:'Space Grotesk';font-size:19px;margin:4px 0 2px}
+.tl-item .org{color:var(--txt-2);font-size:13.5px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);color:#a5f3fc;font-size:11px;font-family:'JetBrains Mono';padding:3px 10px;border-radius:99px}
+.ach{color:var(--txt-2);font-size:13px;margin:10px 0 12px;padding-left:2px}
+.ach li{margin:3px 0;list-style:none}
+.ach li::before{content:'▸ ';color:var(--violet)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.skill-card{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glass-border);border-radius:18px;padding:24px}
+.skill-card h4{font-family:'Space Grotesk';font-size:16px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.skill-card h4 em{font-style:normal;font-size:18px}
+.sk{margin-bottom:14px}
+.sk .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.sk .row b{font-weight:600}
+.sk .row span{font-family:'JetBrains Mono';color:var(--cyan);font-size:12px}
+.bar{height:6px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--grad);box-shadow:0 0 10px rgba(34,211,238,.6);animation:fill 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fill{from{width:0!important}}
+
+.proj{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glass-border);border-radius:18px;overflow:hidden;max-width:420px;transition:.3s}
+.proj:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.proj .visual{height:130px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(167,139,250,.18));display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';color:#a5f3fc;font-size:12px;border-bottom:1px solid var(--glass-border)}
+.proj .body{padding:20px 22px}
+.proj h3{font-family:'Space Grotesk';font-size:18px;margin-bottom:6px}
+.proj p{color:var(--txt-2);font-size:13.5px;margin-bottom:12px}
+.note{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(15,15,28,.85);backdrop-filter:blur(14px);border:1px solid var(--glass-border);border-radius:12px;padding:10px 20px;font-size:12.5px;color:var(--txt-2);z-index:60}
+@media(max-width:880px){.hero-in,.cols{grid-template-columns:1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+<div class="banner">APERÇU DU NOUVEAU DESIGN — fais défiler pour voir hero, expérience, compétences et projet. Donne ton avis dans le terminal.</div>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+<canvas id="pts"></canvas>
+
+<nav>
+  <div class="logo">XP<span>.</span></div>
+  <ul><li class="on">Accueil</li><li>Expérience</li><li>Compétences</li><li>Certifications</li><li>Projets</li><li>Contact</li></ul>
+  <div class="lang"><span class="on">FR</span><span>EN</span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="avail"><i></i>Disponible pour de nouveaux projets</div>
+      <h1>Xavier Pierre<br><span class="grad">DevOps &amp; Cloud</span> Engineer</h1>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><small>xavier@cloud:~</small></div>
+        <div class="term-body"><span class="p">$</span> <span style="color:#e6edf3">whoami --role</span><br><span class="c" id="typed">Azure Cloud Engineer</span><span class="cursor-blk"></span></div>
+      </div>
+      <p class="bio">J'industrialise l'infrastructure : cloud, conteneurs, automatisation. 11 ans à construire des plateformes fiables et résilientes.</p>
+      <div class="cta">
+        <button class="btn-p">Me contacter</button>
+        <button class="btn-s">Voir mes projets ↓</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>11+</b><small>Années d'expérience</small></div>
+      <div class="stat"><b>10+</b><small>Projets livrés</small></div>
+      <div class="stat"><b>8+</b><small>Certifications</small></div>
+      <div class="stat"><b>99.9%</b><small>Uptime atteint</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="kicker">// Parcours</div>
+  <h2>Expérience professionnelle</h2>
+  <div class="tl">
+    <div class="tl-item">
+      <span class="when">2023 — Aujourd'hui</span>
+      <h3>DevOps Engineer</h3>
+      <div class="org">Northeastern University · Oakland</div>
+      <ul class="ach">
+        <li>Temps de déploiement réduit de 75%</li>
+        <li>Stratégie de déploiement zero-downtime</li>
+        <li>200 K$ économisés par an via l'optimisation</li>
+      </ul>
+      <div class="chips"><span class="chip">Azure</span><span class="chip">Terraform</span><span class="chip">Ansible</span><span class="chip">Python</span><span class="chip">RHEL</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" style="padding-top:10px">
+  <div class="kicker">// Stack</div>
+  <h2>Compétences techniques</h2>
+  <div class="cols">
+    <div class="skill-card">
+      <h4><em>☁️</em> Cloud</h4>
+      <div class="sk"><div class="row"><b>Azure</b><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div>
+      <div class="sk"><div class="row"><b>AWS</b><span>80%</span></div><div class="bar"><i style="width:80%;animation-delay:.15s"></i></div></div>
+      <div class="sk" style="margin-bottom:0"><div class="row"><b>OpenStack</b><span>70%</span></div><div class="bar"><i style="width:70%;animation-delay:.3s"></i></div></div>
+    </div>
+    <div class="proj">
+      <div class="visual">~/projects/multi-region-cloud</div>
+      <div class="body">
+        <h3>Multi-Region Cloud Platform</h3>
+        <p>Plateforme Azure multi-régions encaissant 10M+ de requêtes/jour, auto-scaling et reprise d'activité.</p>
+        <div class="chips"><span class="chip">Azure</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="note">Maquette statique — au final : apparitions au scroll (GSAP), compteurs animés, particules réactives, curseur custom.</div>
+
+<script>
+const cv=document.getElementById('pts'),cx=cv.getContext('2d');
+let W,H,P=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<55;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.4});
+(function lp(){cx.clearRect(0,0,W,H);
+for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle='rgba(148,163,184,.35)';cx.fill()}
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<110){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.strokeStyle=`rgba(34,211,238,${.12*(1-d/110)})`;cx.stroke()}}
+requestAnimationFrame(lp)})();
+const T=["Azure Cloud Engineer","DevOps Specialist","Linux System Expert","Automation Engineer"];
+let ti=0,ci=0,del=false;const el=document.getElementById('typed');
+(function ty(){const w=T[ti];el.textContent=w.slice(0,ci);
+if(!del){ci++;if(ci>w.length){del=true;setTimeout(ty,1800);return}}
+else{ci--;if(ci===0){del=false;ti=(ti+1)%T.length}}
+setTimeout(ty,del?40:85)})();
+</script>
+</body>
+</html>
