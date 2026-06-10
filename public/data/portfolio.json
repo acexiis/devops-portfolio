@@ -1,17 +1,31 @@
 {
   "personal": {
     "name": "Xavier Pierre",
-    "title": "DevOps Cloud Engineer & Linux engineer",
+    "title": {
+      "en": "DevOps Cloud Engineer & Linux Engineer",
+      "fr": "Ingénieur DevOps Cloud & Linux"
+    },
     "email": "xavier.pierre57@gmail.com",
     "phone": "+1 234 567 8900",
     "location": "San Francisco, CA",
-    "bio": "Transforming infrastructure into code, orchestrating containers at scale, and building resilient cloud-native solutions that power modern applications.",
-    "taglines": [
-      "Azure Cloud Engineer",
-      "DevOps Specialist",
-      "Linux System Expert",
-      "Automation Engineer"
-    ],
+    "bio": {
+      "en": "Transforming infrastructure into code, orchestrating containers at scale, and building resilient cloud-native solutions that power modern applications.",
+      "fr": "Je transforme l'infrastructure en code, j'orchestre des conteneurs à grande échelle et je construis des solutions cloud-native résilientes qui propulsent les applications modernes."
+    },
+    "taglines": {
+      "en": [
+        "Azure Cloud Engineer",
+        "DevOps Specialist",
+        "Linux System Expert",
+        "Automation Engineer"
+      ],
+      "fr": [
+        "Ingénieur Cloud Azure",
+        "Spécialiste DevOps",
+        "Expert Systèmes Linux",
+        "Ingénieur Automatisation"
+      ]
+    },
     "social": {
       "linkedin": "https://www.linkedin.com/in/xavier-pierre-58754baa",
       "github": "https://github.com/acexiis",
@@ -27,11 +41,20 @@
   "experience": [
     {
       "id": 1,
-      "title": "DevOps Engineer",
+      "title": {
+        "en": "DevOps Engineer",
+        "fr": "Ingénieur DevOps"
+      },
       "company": "Northeastern University",
       "location": "Oakland campus",
-      "duration": "2023 - Present",
-      "description": "Spearheaded cloud infrastructure projects, streamlined DevOps workflows, improved deployment speed and reliability, and successfully managed multi-cloud operations.",
+      "duration": {
+        "en": "2023 - Present",
+        "fr": "2023 - Aujourd'hui"
+      },
+      "description": {
+        "en": "Spearheaded cloud infrastructure projects, streamlined DevOps workflows, improved deployment speed and reliability, and successfully managed multi-cloud operations.",
+        "fr": "Pilotage de projets d'infrastructure cloud, rationalisation des workflows DevOps, amélioration de la vitesse et de la fiabilité des déploiements, et gestion réussie d'opérations multi-cloud."
+      },
       "technologies": [
         "Azure",
         "Terraform",
@@ -41,19 +64,35 @@
         "VMware",
         "RHEL"
       ],
-      "achievements": [
-        "Reduced deployment time by 75%",
-        "Implemented zero-downtime deployment strategy",
-        "Saved $200K annually through infrastructure optimization"
-      ]
+      "achievements": {
+        "en": [
+          "Reduced deployment time by 75%",
+          "Implemented zero-downtime deployment strategy",
+          "Saved $200K annually through infrastructure optimization"
+        ],
+        "fr": [
+          "Temps de déploiement réduit de 75 %",
+          "Mise en place d'une stratégie de déploiement sans interruption",
+          "200 K$ économisés par an grâce à l'optimisation de l'infrastructure"
+        ]
+      }
     },
     {
       "id": 2,
-      "title": "Linux Administrator",
+      "title": {
+        "en": "Linux Administrator",
+        "fr": "Administrateur Linux"
+      },
       "company": "University of Strasbourg",
-      "location": "Strasbourg, france",
-      "duration": "2017 - 2023",
-      "description": "Oversaw enterprise email infrastructure, optimizing system performance and introducing new DevOps processes while managing collaborative platforms. Administered 200+ Linux servers, developed automation scripts, and ensured 99.95% uptime for mission-critical services.\n",
+      "location": "Strasbourg, France",
+      "duration": {
+        "en": "2017 - 2023",
+        "fr": "2017 - 2023"
+      },
+      "description": {
+        "en": "Oversaw enterprise email infrastructure, optimizing system performance and introducing new DevOps processes while managing collaborative platforms. Administered 200+ Linux servers, developed automation scripts, and ensured 99.95% uptime for mission-critical services.",
+        "fr": "Supervision de l'infrastructure de messagerie d'entreprise, optimisation des performances et introduction de nouveaux processus DevOps, tout en gérant les plateformes collaboratives. Administration de plus de 200 serveurs Linux, développement de scripts d'automatisation et garantie de 99,95 % de disponibilité pour des services critiques."
+      },
       "technologies": [
         "Docker",
         "Python",
@@ -64,19 +103,35 @@
         "VMware",
         "RHEL"
       ],
-      "achievements": [
-        "Migrated 50+ applications to cloud",
-        "Automated 90% of deployment processes",
-        "Designed disaster recovery strategy"
-      ]
+      "achievements": {
+        "en": [
+          "Migrated 50+ applications to cloud",
+          "Automated 90% of deployment processes",
+          "Designed disaster recovery strategy"
+        ],
+        "fr": [
+          "Migration de plus de 50 applications vers le cloud",
+          "Automatisation de 90 % des processus de déploiement",
+          "Conception de la stratégie de reprise d'activité"
+        ]
+      }
     },
     {
       "id": 3,
-      "title": "System Administrator & network administrator",
+      "title": {
+        "en": "System & Network Administrator",
+        "fr": "Administrateur Systèmes & Réseaux"
+      },
       "company": "City of Saint-Avold",
       "location": "Saint-Avold, France",
-      "duration": "2012 - 2017",
-      "description": "Administered and optimized core network and infrastructure, deployed enterprise solutions, and designed Linux environments to enhance performance, security, and scalability.",
+      "duration": {
+        "en": "2012 - 2017",
+        "fr": "2012 - 2017"
+      },
+      "description": {
+        "en": "Administered and optimized core network and infrastructure, deployed enterprise solutions, and designed Linux environments to enhance performance, security, and scalability.",
+        "fr": "Administration et optimisation du réseau et de l'infrastructure, déploiement de solutions d'entreprise et conception d'environnements Linux pour améliorer performance, sécurité et évolutivité."
+      },
       "technologies": [
         "RHEL",
         "Ansible",
@@ -87,13 +142,20 @@
         "Active Directory",
         "Exchange",
         "CISCO",
-        "Stormshield."
+        "Stormshield"
       ],
-      "achievements": [
-        "Achieved 99.95% uptime SLA",
-        "Reduced manual tasks by 60%",
-        "Implemented comprehensive monitoring"
-      ]
+      "achievements": {
+        "en": [
+          "Achieved 99.95% uptime SLA",
+          "Reduced manual tasks by 60%",
+          "Implemented comprehensive monitoring"
+        ],
+        "fr": [
+          "SLA de disponibilité de 99,95 % atteint",
+          "Tâches manuelles réduites de 60 %",
+          "Mise en place d'une supervision complète"
+        ]
+      }
     }
   ],
   "skills": {
@@ -175,16 +237,28 @@
         "category": "Monitoring"
       }
     ],
-    "soft": [
-      "Problem Solving",
-      "Team Leadership",
-      "Strategic Planning",
-      "Project Management",
-      "Communication",
-      "Continuous Learning",
-      "Mentoring",
-      "Agile Methodologies"
-    ],
+    "soft": {
+      "en": [
+        "Problem Solving",
+        "Team Leadership",
+        "Strategic Planning",
+        "Project Management",
+        "Communication",
+        "Continuous Learning",
+        "Mentoring",
+        "Agile Methodologies"
+      ],
+      "fr": [
+        "Résolution de problèmes",
+        "Leadership d'équipe",
+        "Planification stratégique",
+        "Gestion de projet",
+        "Communication",
+        "Apprentissage continu",
+        "Mentorat",
+        "Méthodes agiles"
+      ]
+    },
     "ai": [
       {
         "name": "Prompt Engineering",
@@ -195,10 +269,16 @@
   },
   "education": [
     {
-      "degree": "Bachelor of Computer Science",
+      "degree": {
+        "en": "Bachelor of Computer Science",
+        "fr": "Licence en informatique"
+      },
       "school": "University of Strasbourg",
       "year": "2016 - 2017",
-      "description": "Specialized in Systems administration and infrastructure. Graduated with honors."
+      "description": {
+        "en": "Specialized in systems administration and infrastructure. Graduated with honors.",
+        "fr": "Spécialisation en administration systèmes et infrastructure. Diplômé avec mention."
+      }
     }
   ],
   "certifications": [
@@ -243,7 +323,10 @@
       "id": 1,
       "title": "Multi-Region Cloud Platform",
       "category": "cloud",
-      "description": "Architected a multi-region Azure platform handling 10M+ daily requests with auto-scaling and disaster recovery.",
+      "description": {
+        "en": "Architected a multi-region Azure platform handling 10M+ daily requests with auto-scaling and disaster recovery.",
+        "fr": "Conception d'une plateforme Azure multi-régions encaissant plus de 10 M de requêtes par jour, avec auto-scaling et reprise d'activité."
+      },
       "image": "/images/project1.jpg",
       "technologies": [
         "Azure",
@@ -251,12 +334,20 @@
         "Terraform",
         "Python"
       ],
-      "features": [
-        "Multi-region deployment",
-        "Auto-scaling based on traffic",
-        "99.99% uptime SLA",
-        "Disaster recovery < 1 hour"
-      ],
+      "features": {
+        "en": [
+          "Multi-region deployment",
+          "Auto-scaling based on traffic",
+          "99.99% uptime SLA",
+          "Disaster recovery < 1 hour"
+        ],
+        "fr": [
+          "Déploiement multi-régions",
+          "Auto-scaling selon le trafic",
+          "SLA de disponibilité de 99,99 %",
+          "Reprise d'activité < 1 heure"
+        ]
+      },
       "links": {
         "github": "https://github.com/johndoe/cloud-platform",
         "demo": "https://demo.example.com"
@@ -266,7 +357,10 @@
       "id": 2,
       "title": "CI/CD Pipeline Revolution",
       "category": "devops",
-      "description": "Implemented GitOps-based CI/CD reducing deployment time from hours to minutes with zero-downtime releases.",
+      "description": {
+        "en": "Implemented GitOps-based CI/CD reducing deployment time from hours to minutes with zero-downtime releases.",
+        "fr": "Mise en place d'une CI/CD GitOps réduisant les déploiements de plusieurs heures à quelques minutes, avec des releases sans interruption."
+      },
       "image": "/images/project2.jpg",
       "technologies": [
         "Jenkins",
@@ -274,12 +368,20 @@
         "GitOps",
         "ArgoCD"
       ],
-      "features": [
-        "Automated testing pipeline",
-        "Blue-green deployments",
-        "Rollback capability",
-        "Security scanning"
-      ],
+      "features": {
+        "en": [
+          "Automated testing pipeline",
+          "Blue-green deployments",
+          "Rollback capability",
+          "Security scanning"
+        ],
+        "fr": [
+          "Pipeline de tests automatisés",
+          "Déploiements blue-green",
+          "Capacité de rollback",
+          "Analyse de sécurité"
+        ]
+      },
       "links": {
         "github": "https://github.com/johndoe/cicd-pipeline",
         "demo": "https://demo.example.com"
@@ -289,7 +391,10 @@
       "id": 3,
       "title": "Infrastructure Automation Suite",
       "category": "automation",
-      "description": "Built comprehensive automation tools saving 200+ hours monthly on repetitive infrastructure tasks.",
+      "description": {
+        "en": "Built comprehensive automation tools saving 200+ hours monthly on repetitive infrastructure tasks.",
+        "fr": "Développement d'une suite d'outils d'automatisation économisant plus de 200 heures par mois sur les tâches d'infrastructure répétitives."
+      },
       "image": "/images/project3.jpg",
       "technologies": [
         "Python",
@@ -297,12 +402,20 @@
         "Terraform",
         "APIs"
       ],
-      "features": [
-        "One-click infrastructure provisioning",
-        "Automated backup and recovery",
-        "Configuration management",
-        "Compliance checking"
-      ],
+      "features": {
+        "en": [
+          "One-click infrastructure provisioning",
+          "Automated backup and recovery",
+          "Configuration management",
+          "Compliance checking"
+        ],
+        "fr": [
+          "Provisionnement d'infrastructure en un clic",
+          "Sauvegarde et restauration automatisées",
+          "Gestion de configuration",
+          "Contrôle de conformité"
+        ]
+      },
       "links": {
         "github": "https://github.com/johndoe/automation-suite",
         "demo": "https://demo.example.com"
