@@ -262,9 +262,11 @@ body {
 
 .nav-links {
     display: flex;
-    gap: 20px;
+    gap: 18px;
     list-style: none;
     margin-left: auto;
+    flex-wrap: nowrap;
+    white-space: nowrap;
 }
 
 .nav-links a {
@@ -303,6 +305,7 @@ body {
 
 .lang-switch {
     display: flex;
+    flex-shrink: 0;
     border: 1px solid var(--glass-border);
     border-radius: 99px;
     overflow: hidden;

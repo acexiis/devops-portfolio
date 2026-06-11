@@ -19,6 +19,7 @@ const translations = {
         'nav.projects': 'Projets',
         'nav.contact': 'Contact',
         'hero.available': 'Disponible pour de nouveaux projets',
+        'hero.role': 'Ingénieur <span class="grad">DevOps &amp; Cloud</span>',
         'hero.contact': 'Me contacter',
         'hero.projects': 'Voir mes projets ↓',
         'experience.kicker': 'Parcours',
@@ -68,6 +69,7 @@ const translations = {
         'nav.projects': 'Projects',
         'nav.contact': 'Contact',
         'hero.available': 'Available for new projects',
+        'hero.role': '<span class="grad">DevOps &amp; Cloud</span> Engineer',
         'hero.contact': 'Get in touch',
         'hero.projects': 'See my projects ↓',
         'experience.kicker': 'Career',
@@ -223,6 +225,11 @@ function renderPortfolio() {
 function renderHero() {
     const { personal } = portfolioData;
     if (!personal) return;
+
+    const heroTitle = document.getElementById('heroTitle');
+    if (heroTitle) {
+        heroTitle.innerHTML = `${personal.name || 'Xavier Pierre'}<br>${t('hero.role')}`;
+    }
 
     const bio = document.getElementById('heroBio');
     if (bio) bio.textContent = loc(personal.bio);
