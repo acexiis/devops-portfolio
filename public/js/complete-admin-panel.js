@@ -192,19 +192,20 @@
         if (!portfolioData.personal) return;
         
         setValue('adminName', portfolioData.personal.name);
-        setValue('adminTitle', portfolioData.personal.title);
-        setValue('adminBio', portfolioData.personal.bio);
+        const title = readLoc(portfolioData.personal.title);
+        setValue('adminTitleEn', title.en);
+        setValue('adminTitleFr', title.fr);
+        const bio = readLoc(portfolioData.personal.bio);
+        setValue('adminBioEn', bio.en);
+        setValue('adminBioFr', bio.fr);
         setValue('adminEmail', portfolioData.personal.email);
         setValue('adminLinkedIn', portfolioData.personal.social?.linkedin);
         setValue('adminGitHub', portfolioData.personal.social?.github);
-        
+
         // Populate taglines
-        if (portfolioData.personal.taglines && Array.isArray(portfolioData.personal.taglines)) {
-            setValue('adminTaglines', portfolioData.personal.taglines.join('\n'));
-        } else {
-            // Set default taglines if none exist
-            setValue('adminTaglines', 'Azure Cloud Engineer\nDevOps Specialist\nLinux System Expert');
-        }
+        const taglines = readLoc(portfolioData.personal.taglines);
+        setValue('adminTaglinesEn', taglines.en || 'Azure Cloud Engineer\nDevOps Specialist\nLinux System Expert');
+        setValue('adminTaglinesFr', taglines.fr);
         
         if (portfolioData.statistics) {
             const yearsStr = String(portfolioData.statistics.yearsExperience || '');
@@ -264,11 +265,14 @@
             }
         });
         
-        // Handle soft skills separately
-        if (portfolioData.skills.soft && portfolioData.skills.soft.length > 0) {
-            container.innerHTML += `<h5 style="color: var(--accent-cyan); margin-top: 20px;">Soft Skills</h5>`;
-            portfolioData.skills.soft.forEach((skill, index) => {
-                container.innerHTML += createSoftSkillItem(skill, index);
+        // Handle soft skills separately (bilingual: {en: [], fr: []}, legacy: plain array)
+        const soft = portfolioData.skills.soft;
+        const softEn = Array.isArray(soft) ? soft : (soft?.en || []);
+        const softFr = Array.isArray(soft) ? [] : (soft?.fr || []);
+        if (softEn.length > 0) {
+            container.innerHTML += `<h5 style="color: var(--accent-cyan); margin-top: 20px;">Soft Skills (EN — FR)</h5>`;
+            softEn.forEach((skill, index) => {
+                container.innerHTML += createSoftSkillItem(softFr[index] ? `${skill} — ${softFr[index]}` : skill, index);
             });
         }
     }
@@ -327,50 +331,73 @@
     
     function createExperienceEditForm(exp, index) {
         const techString = exp.technologies ? exp.technologies.join(', ') : '';
-        const achievementsString = exp.achievements ? exp.achievements.join('\n') : '';
-        
+        const title = readLoc(exp.title);
+        const duration = readLoc(exp.duration);
+        const description = readLoc(exp.description);
+        const achievements = readLoc(exp.achievements);
+
         return `
             <div class="item-card" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
                     <h5 style="color: var(--accent-cyan); margin: 0;">Experience #${index + 1}</h5>
                     <button onclick="removeExperience(${index})" style="padding: 5px 10px; background: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer;">Remove</button>
                 </div>
-                
+
                 <div class="form-group">
-                    <label>Job Title</label>
-                    <input type="text" id="exp-title-${index}" value="${exp.title || ''}" placeholder="Senior DevOps Engineer">
+                    <label>Job Title (EN)</label>
+                    <input type="text" id="exp-title-en-${index}" value="${title.en}" placeholder="Senior DevOps Engineer">
                 </div>
-                
+
+                <div class="form-group">
+                    <label>Job Title (FR)</label>
+                    <input type="text" id="exp-title-fr-${index}" value="${title.fr}" placeholder="Ingénieur DevOps Senior">
+                </div>
+
                 <div class="form-group">
                     <label>Company</label>
                     <input type="text" id="exp-company-${index}" value="${exp.company || ''}" placeholder="Tech Company Inc.">
                 </div>
-                
+
                 <div class="form-group">
                     <label>Location</label>
                     <input type="text" id="exp-location-${index}" value="${exp.location || ''}" placeholder="San Francisco, CA">
                 </div>
-                
+
                 <div class="form-group">
-                    <label>Duration</label>
-                    <input type="text" id="exp-duration-${index}" value="${exp.duration || ''}" placeholder="2020 - Present">
+                    <label>Duration (EN)</label>
+                    <input type="text" id="exp-duration-en-${index}" value="${duration.en}" placeholder="2020 - Present">
                 </div>
-                
+
                 <div class="form-group">
-                    <label>Description</label>
-                    <textarea id="exp-description-${index}" placeholder="Job description...">${exp.description || ''}</textarea>
+                    <label>Duration (FR)</label>
+                    <input type="text" id="exp-duration-fr-${index}" value="${duration.fr}" placeholder="2020 - Aujourd'hui">
                 </div>
-                
+
+                <div class="form-group">
+                    <label>Description (EN)</label>
+                    <textarea id="exp-description-en-${index}" placeholder="Job description...">${description.en}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Description (FR)</label>
+                    <textarea id="exp-description-fr-${index}" placeholder="Description du poste...">${description.fr}</textarea>
+                </div>
+
                 <div class="form-group">
                     <label>Technologies (comma-separated)</label>
                     <input type="text" id="exp-tech-${index}" value="${techString}" placeholder="Docker, Kubernetes, AWS">
                 </div>
-                
+
                 <div class="form-group">
-                    <label>Achievements (one per line)</label>
-                    <textarea id="exp-achievements-${index}" placeholder="Achievement 1\nAchievement 2">${achievementsString}</textarea>
+                    <label>Achievements EN (one per line)</label>
+                    <textarea id="exp-achievements-en-${index}" placeholder="Achievement 1\nAchievement 2">${achievements.en}</textarea>
                 </div>
-                
+
+                <div class="form-group">
+                    <label>Achievements FR (one per line)</label>
+                    <textarea id="exp-achievements-fr-${index}" placeholder="Réalisation 1\nRéalisation 2">${achievements.fr}</textarea>
+                </div>
+
                 <button onclick="updateExperience(${index})" style="padding: 8px 20px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Update</button>
             </div>
         `;
@@ -410,23 +437,33 @@
                 </div>
                 
                 <div class="form-group">
-                    <label>Degree</label>
-                    <input type="text" id="edu-degree-${index}" value="${edu.degree || ''}" placeholder="Bachelor of Computer Science">
+                    <label>Degree (EN)</label>
+                    <input type="text" id="edu-degree-en-${index}" value="${readLoc(edu.degree).en}" placeholder="Bachelor of Computer Science">
                 </div>
-                
+
+                <div class="form-group">
+                    <label>Degree (FR)</label>
+                    <input type="text" id="edu-degree-fr-${index}" value="${readLoc(edu.degree).fr}" placeholder="Licence en informatique">
+                </div>
+
                 <div class="form-group">
                     <label>School</label>
                     <input type="text" id="edu-school-${index}" value="${edu.school || ''}" placeholder="University Name">
                 </div>
-                
+
                 <div class="form-group">
                     <label>Year</label>
                     <input type="text" id="edu-year-${index}" value="${edu.year || ''}" placeholder="2014 - 2018">
                 </div>
-                
+
                 <div class="form-group">
-                    <label>Description</label>
-                    <textarea id="edu-description-${index}" placeholder="Education description...">${edu.description || ''}</textarea>
+                    <label>Description (EN)</label>
+                    <textarea id="edu-description-en-${index}" placeholder="Education description...">${readLoc(edu.description).en}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Description (FR)</label>
+                    <textarea id="edu-description-fr-${index}" placeholder="Description de la formation...">${readLoc(edu.description).fr}</textarea>
                 </div>
                 
                 <button onclick="updateEducation(${index})" style="padding: 8px 20px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Update</button>
@@ -474,7 +511,8 @@
     
     function createProjectEditForm(project, index) {
         const techString = project.technologies ? project.technologies.join(', ') : '';
-        const featuresString = project.features ? project.features.join('\n') : '';
+        const description = readLoc(project.description);
+        const features = readLoc(project.features);
         
         return `
             <div class="item-card" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
@@ -498,18 +536,28 @@
                 </div>
                 
                 <div class="form-group">
-                    <label>Description</label>
-                    <textarea id="proj-description-${index}" placeholder="Project description...">${project.description || ''}</textarea>
+                    <label>Description (EN)</label>
+                    <textarea id="proj-description-en-${index}" placeholder="Project description...">${description.en}</textarea>
                 </div>
-                
+
+                <div class="form-group">
+                    <label>Description (FR)</label>
+                    <textarea id="proj-description-fr-${index}" placeholder="Description du projet...">${description.fr}</textarea>
+                </div>
+
                 <div class="form-group">
                     <label>Technologies (comma-separated)</label>
                     <input type="text" id="proj-tech-${index}" value="${techString}" placeholder="Python, Docker, AWS">
                 </div>
-                
+
                 <div class="form-group">
-                    <label>Features (one per line)</label>
-                    <textarea id="proj-features-${index}" placeholder="Feature 1\nFeature 2">${featuresString}</textarea>
+                    <label>Features EN (one per line)</label>
+                    <textarea id="proj-features-en-${index}" placeholder="Feature 1\nFeature 2">${features.en}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Features FR (one per line)</label>
+                    <textarea id="proj-features-fr-${index}" placeholder="Fonctionnalité 1\nFonctionnalité 2">${features.fr}</textarea>
                 </div>
                 
                 <div class="form-group">
@@ -533,23 +581,20 @@
     
     window.updateExperience = function(index) {
         const exp = portfolioData.experience[index];
-        
-        exp.title = getValue(`exp-title-${index}`) || exp.title;
+
+        exp.title = writeLoc(getValue(`exp-title-fr-${index}`), getValue(`exp-title-en-${index}`));
         exp.company = getValue(`exp-company-${index}`) || exp.company;
         exp.location = getValue(`exp-location-${index}`) || exp.location;
-        exp.duration = getValue(`exp-duration-${index}`) || exp.duration;
-        exp.description = getValue(`exp-description-${index}`) || exp.description;
-        
+        exp.duration = writeLoc(getValue(`exp-duration-fr-${index}`), getValue(`exp-duration-en-${index}`));
+        exp.description = writeLoc(getValue(`exp-description-fr-${index}`), getValue(`exp-description-en-${index}`));
+
         const techValue = getValue(`exp-tech-${index}`);
         if (techValue) {
             exp.technologies = techValue.split(',').map(t => t.trim()).filter(t => t);
         }
-        
-        const achievementsValue = getValue(`exp-achievements-${index}`);
-        if (achievementsValue) {
-            exp.achievements = achievementsValue.split('\n').map(a => a.trim()).filter(a => a);
-        }
-        
+
+        exp.achievements = writeLoc(getValue(`exp-achievements-fr-${index}`), getValue(`exp-achievements-en-${index}`), true);
+
         console.log('✅ Experience updated');
         showUpdateSuccess(`Experience #${index + 1} updated!`);
     };
@@ -567,11 +612,11 @@
     
     window.updateEducation = function(index) {
         const edu = portfolioData.education[index];
-        
-        edu.degree = getValue(`edu-degree-${index}`) || edu.degree;
+
+        edu.degree = writeLoc(getValue(`edu-degree-fr-${index}`), getValue(`edu-degree-en-${index}`));
         edu.school = getValue(`edu-school-${index}`) || edu.school;
         edu.year = getValue(`edu-year-${index}`) || edu.year;
-        edu.description = getValue(`edu-description-${index}`) || edu.description;
+        edu.description = writeLoc(getValue(`edu-description-fr-${index}`), getValue(`edu-description-en-${index}`));
         
         console.log('✅ Education updated');
         showUpdateSuccess(`Education #${index + 1} updated!`);
@@ -595,17 +640,14 @@
         
         project.title = getValue(`proj-title-${index}`) || project.title;
         project.category = getValue(`proj-category-${index}`) || project.category;
-        project.description = getValue(`proj-description-${index}`) || project.description;
-        
+        project.description = writeLoc(getValue(`proj-description-fr-${index}`), getValue(`proj-description-en-${index}`));
+
         const techValue = getValue(`proj-tech-${index}`);
         if (techValue) {
             project.technologies = techValue.split(',').map(t => t.trim()).filter(t => t);
         }
-        
-        const featuresValue = getValue(`proj-features-${index}`);
-        if (featuresValue) {
-            project.features = featuresValue.split('\n').map(f => f.trim()).filter(f => f);
-        }
+
+        project.features = writeLoc(getValue(`proj-features-fr-${index}`), getValue(`proj-features-en-${index}`), true);
         
         if (!project.links) project.links = {};
         project.links.github = getValue(`proj-github-${index}`) || '';
@@ -861,12 +903,18 @@
     };
     
     window.addSoftSkill = function() {
-        const skill = prompt('Enter soft skill name:') || 'New Soft Skill';
-        
+        const skillEn = prompt('Enter soft skill name (EN):') || 'New Soft Skill';
+        const skillFr = prompt('Nom de la soft skill (FR) :') || skillEn;
+
         if (!portfolioData.skills) portfolioData.skills = {};
-        if (!portfolioData.skills.soft) portfolioData.skills.soft = [];
-        
-        portfolioData.skills.soft.push(skill);
+        let soft = portfolioData.skills.soft;
+        // Migrate legacy plain-array format on the fly
+        if (!soft || Array.isArray(soft)) {
+            soft = { en: soft || [], fr: (soft || []).slice() };
+            portfolioData.skills.soft = soft;
+        }
+        soft.en.push(skillEn);
+        soft.fr.push(skillFr);
         populateSkills();
         console.log('✅ Soft skill added');
     };
@@ -973,7 +1021,13 @@
     
     window.removeSoftSkill = function(index) {
         if (confirm('Remove this soft skill?')) {
-            portfolioData.skills.soft.splice(index, 1);
+            const soft = portfolioData.skills.soft;
+            if (Array.isArray(soft)) {
+                soft.splice(index, 1);
+            } else {
+                if (soft.en) soft.en.splice(index, 1);
+                if (soft.fr) soft.fr.splice(index, 1);
+            }
             populateSkills();
             console.log('✅ Soft skill removed');
         }
@@ -1020,10 +1074,10 @@
             portfolioData.personal = {
                 ...portfolioData.personal,
                 name: getValue('adminName') || portfolioData.personal.name,
-                title: getValue('adminTitle') || portfolioData.personal.title,
-                bio: getValue('adminBio') || portfolioData.personal.bio,
+                title: writeLoc(getValue('adminTitleFr'), getValue('adminTitleEn')),
+                bio: writeLoc(getValue('adminBioFr'), getValue('adminBioEn')),
                 email: getValue('adminEmail') || portfolioData.personal.email,
-                taglines: getValue('adminTaglines') ? getValue('adminTaglines').split('\n').map(t => t.trim()).filter(t => t) : ['DevOps Engineer'],
+                taglines: writeLoc(getValue('adminTaglinesFr'), getValue('adminTaglinesEn') || 'DevOps Engineer', true),
                 social: {
                     ...portfolioData.personal.social,
                     linkedin: getValue('adminLinkedIn') || portfolioData.personal.social?.linkedin,
@@ -1137,25 +1191,30 @@
     }
     
     function updatePageContent(data) {
-        // Update visible elements
-        const updates = [
-            { selector: '.logo', value: data.personal.name },
-            { selector: '.hero-text h1', value: data.personal.title },
-            { selector: '.hero-text p', value: data.personal.bio }
-        ];
-        
-        updates.forEach(update => {
-            const element = document.querySelector(update.selector);
-            if (element && update.value) {
-                element.textContent = update.value;
-            }
-        });
+        // The page reloads right after a successful save; main.js re-renders
+        // everything (including localized fields) at that point.
     }
     
     // Helper functions
     function getValue(elementId) {
         const element = document.getElementById(elementId);
         return element ? element.value : '';
+    }
+
+    // Bilingual helpers — JSON value <-> {fr, en} form fields.
+    // Legacy plain strings/arrays are treated as EN.
+    function readLoc(v) {
+        const norm = x => Array.isArray(x) ? x.join('\n') : (x ?? '');
+        if (v == null) return { fr: '', en: '' };
+        if (typeof v === 'string' || Array.isArray(v)) return { fr: '', en: norm(v) };
+        return { fr: norm(v.fr), en: norm(v.en) };
+    }
+
+    function writeLoc(frVal, enVal, asArray = false) {
+        const split = s => (s || '').split('\n').map(x => x.trim()).filter(Boolean);
+        return asArray
+            ? { fr: split(frVal), en: split(enVal) }
+            : { fr: frVal || '', en: enVal || '' };
     }
     
     function setValue(elementId, value) {

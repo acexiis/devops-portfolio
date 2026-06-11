@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps Engineer - Ultra Modern Portfolio</title>
+    <meta name="description" content="Xavier Pierre — DevOps & Cloud Engineer. Cloud, containers, automation. 11+ years building reliable, resilient platforms.">
+    <title>Xavier Pierre — DevOps & Cloud Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -11,171 +15,167 @@
     <div class="cursor"></div>
     <div class="cursor-follower"></div>
 
-    <!-- Particle Background -->
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Living background -->
     <canvas id="particles-bg"></canvas>
-    
-    <!-- Animated Gradient Background -->
-    <div class="gradient-bg"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
 
     <!-- Navigation -->
     <nav id="navbar">
         <div class="nav-container">
-            <div class="logo">John Doe</div>
+            <a href="#home" class="logo">XP<span>.</span></a>
             <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+                <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+                <li><a href="#education" data-i18n="nav.education">Education</a></li>
+                <li><a href="#certifications" data-i18n="nav.certifications">Certifications</a></li>
+                <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <!-- Admin button removed for security -->
+            <div class="lang-switch" role="group" aria-label="Language">
+                <button type="button" data-lang="fr">FR</button>
+                <button type="button" data-lang="en">EN</button>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>DevOps Cloud Architect</h1>
-                <div class="typing-effect" id="typingText"></div>
-                <p>Transforming infrastructure into code, orchestrating containers at scale, and building resilient cloud-native solutions that power modern applications.</p>
-                <div class="hero-buttons">
-                    <button class="btn-primary" id="getInTouchBtn">Get In Touch</button>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge"><i></i><span data-i18n="hero.available">Available for new projects</span></div>
+                    <h1 id="heroTitle">Xavier Pierre<br><span class="grad">DevOps &amp; Cloud</span> Engineer</h1>
+                    <div class="terminal">
+                        <div class="terminal-bar">
+                            <i></i><i></i><i></i>
+                            <small>xavier@cloud:~</small>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="prompt">$</span> <span class="cmd">whoami --role</span><br>
+                            <span class="typing-effect" id="typingText"></span><span class="typing-cursor"></span>
+                        </div>
+                    </div>
+                    <p class="hero-bio" id="heroBio"></p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" id="getInTouchBtn" data-i18n="hero.contact">Get in touch</button>
+                        <a href="#projects" class="btn-secondary" data-i18n="hero.projects">See my projects ↓</a>
+                    </div>
                 </div>
-            </div>
-            <div class="hero-visual">
-                <div class="floating-card">
-                    <div class="stat-grid">
-                        <div class="stat-item">
-                            <div class="stat-number">8+</div>
-                            <div class="stat-label">Years Experience</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">50+</div>
-                            <div class="stat-label">Projects Delivered</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">15+</div>
-                            <div class="stat-label">Certifications</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">99.9%</div>
-                            <div class="stat-label">Uptime Achieved</div>
-                        </div>
+                <div class="hero-visual">
+                    <div class="stat-grid" id="statsGrid">
+                        <!-- Stats injected by main.js -->
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Experience Timeline -->
-    <section class="experience" id="experience">
-        <h2 class="section-title">Professional Journey</h2>
-        <p class="section-subtitle">Building cloud infrastructure at scale</p>
-        <div class="timeline">
-            <!-- Timeline items will be dynamically added here -->
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <h2 class="section-title">Technical Arsenal</h2>
-        <p class="section-subtitle">Tools and technologies I master</p>
-        <div class="skills-container">
-            <div class="skills-tabs">
-                <div class="skill-tab active" data-tab="hard">Hard Skills</div>
-                <div class="skill-tab" data-tab="soft">Soft Skills</div>
-                <div class="skill-tab" data-tab="tools">Tools & Platforms</div>
+        <!-- Experience Timeline -->
+        <section class="experience section" id="experience">
+            <div class="section-head">
+                <div class="kicker">// <span data-i18n="experience.kicker">Career</span></div>
+                <h2 class="section-title" data-i18n="experience.title">Professional experience</h2>
             </div>
-            
-            <div id="hard-skills" class="skills-content active">
-                <div class="hard-skills-grid">
-                    <!-- Skills will be dynamically added here -->
+            <div class="timeline">
+                <!-- Timeline items injected by main.js -->
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills section" id="skills">
+            <div class="section-head">
+                <div class="kicker">// <span data-i18n="skills.kicker">Stack</span></div>
+                <h2 class="section-title" data-i18n="skills.title">Technical skills</h2>
+            </div>
+            <div class="skills-grid">
+                <!-- Skill domain cards injected by main.js -->
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="education section" id="education">
+            <div class="section-head">
+                <div class="kicker">// <span data-i18n="education.kicker">Background</span></div>
+                <h2 class="section-title" data-i18n="education.title">Education</h2>
+            </div>
+            <div class="education-cards">
+                <!-- Education cards injected by main.js -->
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section class="certifications section" id="certifications">
+            <div class="section-head">
+                <div class="kicker">// <span data-i18n="certifications.kicker">Credentials</span></div>
+                <h2 class="section-title" data-i18n="certifications.title">Certifications</h2>
+            </div>
+            <div class="cert-carousel">
+                <!-- Certification cards injected by main.js -->
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects section" id="projects">
+            <div class="section-head">
+                <div class="kicker">// <span data-i18n="projects.kicker">Work</span></div>
+                <h2 class="section-title" data-i18n="projects.title">Featured projects</h2>
+            </div>
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all" data-i18n="filter.all">All</button>
+                <button class="filter-btn" data-filter="cloud">Cloud</button>
+                <button class="filter-btn" data-filter="devops">DevOps</button>
+                <button class="filter-btn" data-filter="automation" data-i18n="filter.automation">Automation</button>
+            </div>
+            <div class="projects-grid">
+                <!-- Project cards injected by main.js -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact section" id="contact">
+            <div class="contact-content">
+                <div class="section-head">
+                    <div class="kicker">// <span data-i18n="contact.kicker">Contact</span></div>
+                    <h2 class="section-title" data-i18n="contact.title">Let's build together</h2>
+                    <p class="section-subtitle" data-i18n="contact.subtitle">Ready to transform your infrastructure?</p>
                 </div>
-            </div>
 
-            <div id="soft-skills" class="skills-content">
-                <div class="soft-skills-grid">
-                    <!-- Soft skills will be dynamically added here -->
-                </div>
-            </div>
-
-            <div id="tools-skills" class="skills-content">
-                <div class="hard-skills-grid">
-                    <!-- Tools will be dynamically added here -->
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section class="education" id="education">
-        <h2 class="section-title">Education</h2>
-        <p class="section-subtitle">Academic foundation</p>
-        <div class="education-cards">
-            <!-- Education cards will be dynamically added here -->
-        </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section class="certifications" id="certifications">
-        <h2 class="section-title">Certifications</h2>
-        <p class="section-subtitle">Industry recognized credentials</p>
-        <div class="cert-carousel">
-            <!-- Certification cards will be dynamically added here -->
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
-        <h2 class="section-title">Featured Projects</h2>
-        <p class="section-subtitle">Solutions that made an impact</p>
-        <div class="projects-filter">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="cloud">Cloud</button>
-            <button class="filter-btn" data-filter="devops">DevOps</button>
-            <button class="filter-btn" data-filter="automation">Automation</button>
-        </div>
-        <div class="projects-grid">
-            <!-- Project cards will be dynamically added here -->
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="contact-content">
-            <h2 class="section-title">Let's Build Together</h2>
-            <p class="section-subtitle">Ready to transform your infrastructure?</p>
-            
-            <form class="contact-form" id="contactForm">
-                <div class="form-row">
-                    <div class="form-group">
-                        <input type="text" name="name" placeholder=" " required>
-                        <label>Your Name</label>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" name="name" id="contactName" placeholder=" " required>
+                            <label for="contactName" data-i18n="form.name">Your name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" id="contactEmail" placeholder=" " required>
+                            <label for="contactEmail" data-i18n="form.email">Your email</label>
+                        </div>
                     </div>
                     <div class="form-group">
-                        <input type="email" name="email" placeholder=" " required>
-                        <label>Your Email</label>
+                        <input type="text" name="subject" id="contactSubject" placeholder=" " required>
+                        <label for="contactSubject" data-i18n="form.subject">Subject</label>
                     </div>
-                </div>
-                <div class="form-group">
-                    <input type="text" name="subject" placeholder=" " required>
-                    <label>Subject</label>
-                </div>
-                <div class="form-group">
-                    <textarea name="message" placeholder=" " required></textarea>
-                    <label>Your Message</label>
-                </div>
-                <button type="submit" class="submit-btn">Send Message</button>
-            </form>
+                    <div class="form-group">
+                        <textarea name="message" id="contactMessage" placeholder=" " required></textarea>
+                        <label for="contactMessage" data-i18n="form.message">Your message</label>
+                    </div>
+                    <button type="submit" class="submit-btn" data-i18n="form.send">Send message</button>
+                </form>
 
-            <div class="social-links">
-                <!-- Social links will be dynamically added here -->
+                <div class="social-links">
+                    <!-- Social links injected by main.js -->
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p><span id="footerName">Xavier Pierre</span> · <span data-i18n="footer.built">Built with</span> <span class="grad">&lt;/&gt;</span></p>
+    </footer>
 
     <!-- Admin Panel -->
     <div class="admin-panel" id="adminPanel">
@@ -183,7 +183,7 @@
             <h2>Admin Panel</h2>
             <button class="close-admin" id="closeAdminBtn">✕</button>
         </div>
-        
+
         <div class="admin-tabs">
             <div class="admin-tab active" data-admin-tab="profile">Profile</div>
             <div class="admin-tab" data-admin-tab="experience">Experience</div>
@@ -202,39 +202,51 @@
                     <input type="text" id="adminName" placeholder="John Doe">
                 </div>
                 <div class="form-group">
-                    <label>Professional Title</label>
-                    <input type="text" id="adminTitle" placeholder="DevOps Cloud Architect">
+                    <label>Professional Title (EN)</label>
+                    <input type="text" id="adminTitleEn" placeholder="DevOps Cloud Architect">
                 </div>
                 <div class="form-group">
-                    <label>Bio</label>
-                    <textarea id="adminBio" placeholder="Your professional summary..."></textarea>
+                    <label>Professional Title (FR)</label>
+                    <input type="text" id="adminTitleFr" placeholder="Architecte Cloud DevOps">
                 </div>
-                
+                <div class="form-group">
+                    <label>Bio (EN)</label>
+                    <textarea id="adminBioEn" placeholder="Your professional summary..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Bio (FR)</label>
+                    <textarea id="adminBioFr" placeholder="Votre résumé professionnel..."></textarea>
+                </div>
+
                 <h3>Animated Taglines</h3>
                 <div class="form-group">
-                    <label>Rotating Titles (one per line)</label>
-                    <textarea id="adminTaglines" placeholder="Azure Cloud Engineer&#10;DevOps Specialist&#10;Linux System Expert&#10;Infrastructure Architect&#10;Automation Engineer" style="min-height: 120px;"></textarea>
-                    <small style="color: #666; display: block; margin-top: 5px;">These titles will rotate in the typing animation on your homepage</small>
+                    <label>Rotating Titles EN (one per line)</label>
+                    <textarea id="adminTaglinesEn" placeholder="Azure Cloud Engineer&#10;DevOps Specialist" style="min-height: 100px;"></textarea>
                 </div>
-                
+                <div class="form-group">
+                    <label>Rotating Titles FR (one per line)</label>
+                    <textarea id="adminTaglinesFr" placeholder="Ingénieur Cloud Azure&#10;Spécialiste DevOps" style="min-height: 100px;"></textarea>
+                    <small style="color: #666; display: block; margin-top: 5px;">These titles rotate in the hero terminal typing animation</small>
+                </div>
+
                 <h3>Statistics</h3>
                 <div class="form-group">
-                    <label>Years of Experience (number only)</label>
+                    <label>Years of Experience</label>
                     <input type="text" id="adminYears" placeholder="8">
                 </div>
                 <div class="form-group">
-                    <label>Projects Completed (number only)</label>
+                    <label>Projects Completed</label>
                     <input type="text" id="adminProjects" placeholder="50">
                 </div>
                 <div class="form-group">
-                    <label>Certifications Count (number only)</label>
+                    <label>Certifications Count</label>
                     <input type="text" id="adminCertCount" placeholder="15">
                 </div>
                 <div class="form-group">
                     <label>Uptime Achieved</label>
                     <input type="text" id="adminUptime" placeholder="99.9%">
                 </div>
-                
+
                 <h3>Contact Information</h3>
                 <div class="form-group">
                     <label>Email (leave empty to remove)</label>
@@ -265,7 +277,7 @@
                 <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
                     <button onclick="addSkill()" class="add-btn">+ Add Hard Skill</button>
                     <button onclick="addSoftSkill()" class="add-btn">+ Add Soft Skill</button>
-                    <button onclick="addCategory()" class="add-btn" style="background: var(--gradient-1);">+ Add Category</button>
+                    <button onclick="addCategory()" class="add-btn" style="background: var(--grad);">+ Add Category</button>
                 </div>
                 <div id="skills-list">
                     <!-- Dynamic skills will be loaded here -->
@@ -280,7 +292,7 @@
                     <!-- Dynamic education items will be loaded here -->
                 </div>
             </div>
-            
+
             <!-- Certifications Section -->
             <div id="admin-certifications" class="admin-section">
                 <h3>Certifications Management</h3>
@@ -304,6 +316,8 @@
     </div>
 
     <!-- JavaScript -->
+    <script src="/js/vendor/gsap.min.js"></script>
+    <script src="/js/vendor/ScrollTrigger.min.js"></script>
     <script src="/js/main.js"></script>
     <script src="/js/complete-admin-panel.js"></script>
 </body>
