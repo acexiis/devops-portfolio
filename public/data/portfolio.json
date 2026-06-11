@@ -2,28 +2,30 @@
   "personal": {
     "name": "Xavier Pierre",
     "title": {
-      "en": "DevOps Cloud Engineer & Linux Engineer",
+      "en": "DevOps Cloud Engineer & Linux engineer",
       "fr": "Ingénieur DevOps Cloud & Linux"
     },
     "email": "xavier.pierre57@gmail.com",
     "phone": "+1 234 567 8900",
     "location": "San Francisco, CA",
     "bio": {
-      "en": "Transforming infrastructure into code, orchestrating containers at scale, and building resilient cloud-native solutions that power modern applications.",
-      "fr": "Je transforme l'infrastructure en code, j'orchestre des conteneurs à grande échelle et je construis des solutions cloud-native résilientes qui propulsent les applications modernes."
+      "en": "Automating infrastructure, scaling containers, and delivering resilient cloud-native solutions — specializing in prompt engineering and building AI agents that act as real teammates in modern workflows.",
+      "fr": "J'automatise l'infrastructure, je fais passer les conteneurs à l'échelle et je livre des solutions cloud-native résilientes — spécialisé en prompt engineering et en conception d'agents IA qui agissent comme de véritables coéquipiers dans les workflows modernes."
     },
     "taglines": {
       "en": [
         "Azure Cloud Engineer",
         "DevOps Specialist",
         "Linux System Expert",
-        "Automation Engineer"
+        "Automation Engineer",
+        "AI agent"
       ],
       "fr": [
         "Ingénieur Cloud Azure",
         "Spécialiste DevOps",
         "Expert Systèmes Linux",
-        "Ingénieur Automatisation"
+        "Ingénieur Automatisation",
+        "Agents IA"
       ]
     },
     "social": {
@@ -52,8 +54,8 @@
         "fr": "2023 - Aujourd'hui"
       },
       "description": {
-        "en": "Spearheaded cloud infrastructure projects, streamlined DevOps workflows, improved deployment speed and reliability, and successfully managed multi-cloud operations.",
-        "fr": "Pilotage de projets d'infrastructure cloud, rationalisation des workflows DevOps, amélioration de la vitesse et de la fiabilité des déploiements, et gestion réussie d'opérations multi-cloud."
+        "en": "Spearheaded Azure cloud infrastructure initiatives, architected scalable and secure solutions, streamlined DevOps workflows, and improved deployment speed and reliability across multi-cloud environments.",
+        "fr": "Pilotage des initiatives d'infrastructure cloud Azure, conception de solutions évolutives et sécurisées, rationalisation des workflows DevOps et amélioration de la vitesse et de la fiabilité des déploiements en environnements multi-cloud."
       },
       "technologies": [
         "Azure",
@@ -62,18 +64,15 @@
         "Python",
         "Git",
         "VMware",
-        "RHEL"
+        "RHEL",
+        "Linux"
       ],
       "achievements": {
         "en": [
-          "Reduced deployment time by 75%",
-          "Implemented zero-downtime deployment strategy",
-          "Saved $200K annually through infrastructure optimization"
+          "Reduced deployment time by 75%"
         ],
         "fr": [
-          "Temps de déploiement réduit de 75 %",
-          "Mise en place d'une stratégie de déploiement sans interruption",
-          "200 K$ économisés par an grâce à l'optimisation de l'infrastructure"
+          "Temps de déploiement réduit de 75 %"
         ]
       }
     },
@@ -84,14 +83,14 @@
         "fr": "Administrateur Linux"
       },
       "company": "University of Strasbourg",
-      "location": "Strasbourg, France",
+      "location": "Strasbourg, france",
       "duration": {
         "en": "2017 - 2023",
         "fr": "2017 - 2023"
       },
       "description": {
-        "en": "Oversaw enterprise email infrastructure, optimizing system performance and introducing new DevOps processes while managing collaborative platforms. Administered 200+ Linux servers, developed automation scripts, and ensured 99.95% uptime for mission-critical services.",
-        "fr": "Supervision de l'infrastructure de messagerie d'entreprise, optimisation des performances et introduction de nouveaux processus DevOps, tout en gérant les plateformes collaboratives. Administration de plus de 200 serveurs Linux, développement de scripts d'automatisation et garantie de 99,95 % de disponibilité pour des services critiques."
+        "en": "Oversaw enterprise email infrastructure (~100k email accounts), optimizing system performance and introducing new DevOps processes while managing collaborative platforms. Administered 200+ Linux servers, developed automation scripts, and ensured 99.95% uptime for mission-critical services.",
+        "fr": "Supervision de l'infrastructure de messagerie d'entreprise (~100k comptes email), optimisation des performances et introduction de nouveaux processus DevOps, tout en gérant les plateformes collaboratives. Administration de plus de 200 serveurs Linux, développement de scripts d'automatisation et garantie de 99,95 % de disponibilité pour des services critiques."
       },
       "technologies": [
         "Docker",
@@ -105,21 +104,21 @@
       ],
       "achievements": {
         "en": [
-          "Migrated 50+ applications to cloud",
-          "Automated 90% of deployment processes",
-          "Designed disaster recovery strategy"
+          "Migrated ~100 000 email accounts and 50To of data in a new email solution.",
+          "Automated 80% of deployment processes.",
+          "Designed disaster recovery strategy."
         ],
         "fr": [
-          "Migration de plus de 50 applications vers le cloud",
-          "Automatisation de 90 % des processus de déploiement",
-          "Conception de la stratégie de reprise d'activité"
+          "Migration de ~100 000 comptes email et 50 To de données vers une nouvelle solution de messagerie.",
+          "Automatisation de 80 % des processus de déploiement.",
+          "Conception de la stratégie de reprise d'activité."
         ]
       }
     },
     {
       "id": 3,
       "title": {
-        "en": "System & Network Administrator",
+        "en": "System Administrator & network administrator",
         "fr": "Administrateur Systèmes & Réseaux"
       },
       "company": "City of Saint-Avold",
@@ -133,7 +132,6 @@
         "fr": "Administration et optimisation du réseau et de l'infrastructure, déploiement de solutions d'entreprise et conception d'environnements Linux pour améliorer performance, sécurité et évolutivité."
       },
       "technologies": [
-        "RHEL",
         "Ansible",
         "Bash",
         "Monitoring",
@@ -142,18 +140,22 @@
         "Active Directory",
         "Exchange",
         "CISCO",
-        "Stormshield"
+        "Stormshield."
       ],
       "achievements": {
         "en": [
-          "Achieved 99.95% uptime SLA",
-          "Reduced manual tasks by 60%",
-          "Implemented comprehensive monitoring"
+          "Deployed public Wi-Fi throughout the whole city",
+          "Implemented comprehensive monitoring",
+          "Migrated virtualization solution from Hyper-V to VMware",
+          "Implemented Net App storage",
+          "Built core security with Stormshield firewall"
         ],
         "fr": [
-          "SLA de disponibilité de 99,95 % atteint",
-          "Tâches manuelles réduites de 60 %",
-          "Mise en place d'une supervision complète"
+          "Déploiement du Wi-Fi public sur toute la ville",
+          "Mise en place d'une supervision complète",
+          "Migration de la solution de virtualisation de Hyper-V vers VMware",
+          "Mise en place du stockage NetApp",
+          "Sécurisation du cœur de réseau avec pare-feu Stormshield"
         ]
       }
     }
@@ -276,32 +278,25 @@
       "school": "University of Strasbourg",
       "year": "2016 - 2017",
       "description": {
-        "en": "Specialized in systems administration and infrastructure. Graduated with honors.",
+        "en": "Specialized in Systems administration and infrastructure. Graduated with honors.",
         "fr": "Spécialisation en administration systèmes et infrastructure. Diplômé avec mention."
       }
     }
   ],
   "certifications": [
     {
-      "name": "Azure Solutions Architect Expert",
+      "name": "Azure Solutions AZ-104",
       "issuer": "Microsoft",
-      "date": "2023",
+      "date": "2025",
       "validUntil": "2026",
-      "credentialId": "AZ-305"
+      "credentialId": "AZ-104"
     },
     {
       "name": "Certified Kubernetes Administrator",
-      "issuer": "CNCF",
-      "date": "2023",
+      "issuer": "Dawan",
+      "date": "2020",
       "validUntil": "2025",
       "credentialId": "CKA-2300-0012"
-    },
-    {
-      "name": "AWS Solutions Architect",
-      "issuer": "Amazon",
-      "date": "2022",
-      "validUntil": "2025",
-      "credentialId": "AWS-SAA-C03"
     },
     {
       "name": "Red Hat Certified Engineer",
@@ -321,104 +316,53 @@
   "projects": [
     {
       "id": 1,
-      "title": "Multi-Region Cloud Platform",
+      "title": "Email system migration",
       "category": "cloud",
       "description": {
-        "en": "Architected a multi-region Azure platform handling 10M+ daily requests with auto-scaling and disaster recovery.",
-        "fr": "Conception d'une plateforme Azure multi-régions encaissant plus de 10 M de requêtes par jour, avec auto-scaling et reprise d'activité."
+        "en": "Migrated over 100k email accounts and 50To of data into a new email solution.",
+        "fr": "Migration de plus de 100k comptes email et 50 To de données vers une nouvelle solution de messagerie."
       },
       "image": "/images/project1.jpg",
       "technologies": [
-        "Azure",
-        "Kubernetes",
-        "Terraform",
-        "Python"
+        "Python",
+        "Bash",
+        "Postfix"
       ],
       "features": {
         "en": [
-          "Multi-region deployment",
-          "Auto-scaling based on traffic",
           "99.99% uptime SLA",
           "Disaster recovery < 1 hour"
         ],
         "fr": [
-          "Déploiement multi-régions",
-          "Auto-scaling selon le trafic",
           "SLA de disponibilité de 99,99 %",
           "Reprise d'activité < 1 heure"
         ]
       },
       "links": {
-        "github": "https://github.com/johndoe/cloud-platform",
-        "demo": "https://demo.example.com"
+        "github": "",
+        "demo": ""
       }
     },
     {
       "id": 2,
-      "title": "CI/CD Pipeline Revolution",
+      "title": "Automated 200+ RHEL upgrades",
       "category": "devops",
       "description": {
-        "en": "Implemented GitOps-based CI/CD reducing deployment time from hours to minutes with zero-downtime releases.",
-        "fr": "Mise en place d'une CI/CD GitOps réduisant les déploiements de plusieurs heures à quelques minutes, avec des releases sans interruption."
+        "en": "Designed and implemented a complete automation pipeline for upgrading over 200 RHEL servers. Leveraged Ansible for orchestration and a custom Python module for system validation, error handling, and reporting — enabling fully unattended upgrades with consistent, repeatable results.",
+        "fr": "Conception et mise en œuvre d'un pipeline d'automatisation complet pour la mise à niveau de plus de 200 serveurs RHEL. Orchestration via Ansible et module Python sur mesure pour la validation système, la gestion d'erreurs et le reporting — permettant des mises à niveau entièrement automatisées, cohérentes et reproductibles."
       },
-      "image": "/images/project2.jpg",
-      "technologies": [
-        "Jenkins",
-        "Docker",
-        "GitOps",
-        "ArgoCD"
-      ],
-      "features": {
-        "en": [
-          "Automated testing pipeline",
-          "Blue-green deployments",
-          "Rollback capability",
-          "Security scanning"
-        ],
-        "fr": [
-          "Pipeline de tests automatisés",
-          "Déploiements blue-green",
-          "Capacité de rollback",
-          "Analyse de sécurité"
-        ]
-      },
-      "links": {
-        "github": "https://github.com/johndoe/cicd-pipeline",
-        "demo": "https://demo.example.com"
-      }
-    },
-    {
-      "id": 3,
-      "title": "Infrastructure Automation Suite",
-      "category": "automation",
-      "description": {
-        "en": "Built comprehensive automation tools saving 200+ hours monthly on repetitive infrastructure tasks.",
-        "fr": "Développement d'une suite d'outils d'automatisation économisant plus de 200 heures par mois sur les tâches d'infrastructure répétitives."
-      },
-      "image": "/images/project3.jpg",
       "technologies": [
         "Python",
         "Ansible",
-        "Terraform",
-        "APIs"
+        "Linux"
       ],
       "features": {
-        "en": [
-          "One-click infrastructure provisioning",
-          "Automated backup and recovery",
-          "Configuration management",
-          "Compliance checking"
-        ],
-        "fr": [
-          "Provisionnement d'infrastructure en un clic",
-          "Sauvegarde et restauration automatisées",
-          "Gestion de configuration",
-          "Contrôle de conformité"
-        ]
+        "en": [],
+        "fr": []
       },
       "links": {
-        "github": "https://github.com/johndoe/automation-suite",
-        "demo": "https://demo.example.com"
+        "github": "",
+        "demo": ""
       }
     }
   ]
