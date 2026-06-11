@@ -425,20 +425,22 @@ app.post('/api/contact', async (req, res) => {
             ip: req.ip
         };
         
-        // Save to local file
-        const contactsPath = path.join(__dirname, 'contacts.json');
-        let contacts = [];
-        
+        // Persist locally (best-effort — must never break the request)
         try {
-            const existingData = await fs.readFile(contactsPath, 'utf-8');
-            contacts = JSON.parse(existingData);
-        } catch (error) {
-            // File doesn't exist yet
+            const contactsPath = path.join(__dirname, 'contacts.json');
+            let contacts = [];
+            try {
+                contacts = JSON.parse(await fs.readFile(contactsPath, 'utf-8'));
+            } catch (error) {
+                // File doesn't exist yet or is invalid
+            }
+            if (!Array.isArray(contacts)) contacts = [];
+            contacts.push(contactData);
+            await fs.writeFile(contactsPath, JSON.stringify(contacts, null, 2));
+        } catch (saveError) {
+            console.error('⚠️ Could not persist contact locally:', saveError.message);
         }
-        
-        contacts.push(contactData);
-        await fs.writeFile(contactsPath, JSON.stringify(contacts, null, 2));
-        
+
         console.log('New contact form submission:', { name, email, timestamp });
         
         // Try to send email if SMTP is configured
