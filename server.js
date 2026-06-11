@@ -30,6 +30,14 @@ const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toSt
 // ============================================
 // SESSION MIDDLEWARE
 // ============================================
+// Behind a reverse proxy (Traefik terminates TLS and forwards plain HTTP),
+// Express must trust the X-Forwarded-Proto header so req.secure is correct.
+// Without this, secure session cookies are never set in production and the
+// admin login silently fails to persist.
+if (process.env.TRUST_PROXY === 'true') {
+    app.set('trust proxy', 1);
+}
+
 app.use(session({
     secret: SESSION_SECRET,
     resave: false,
@@ -37,6 +45,7 @@ app.use(session({
     cookie: {
         secure: process.env.NODE_ENV === 'production',
         httpOnly: true,
+        sameSite: 'lax',
         maxAge: 24 * 60 * 60 * 1000 // 24 hours
     }
 }));
